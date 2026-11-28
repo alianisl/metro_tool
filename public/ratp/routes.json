@@ -1,0 +1,804 @@
+{
+  "routes": [
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465208,
+      "onestop_id": "r-u09tm-orlyval",
+      "route_color": "3C91DC",
+      "route_desc": null,
+      "route_id": "IDFM:C01388",
+      "route_long_name": "ORLYVAL",
+      "route_short_name": "ORLYVAL",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465747,
+      "onestop_id": "r-u09wt-t5",
+      "route_color": "640082",
+      "route_desc": null,
+      "route_id": "IDFM:C01684",
+      "route_long_name": "T5",
+      "route_short_name": "T5",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466079,
+      "onestop_id": "r-u09t-t6",
+      "route_color": "FF1400",
+      "route_desc": null,
+      "route_id": "IDFM:C01794",
+      "route_long_name": "T6",
+      "route_short_name": "T6",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466086,
+      "onestop_id": "r-u09wm-t8",
+      "route_color": "6E6E00",
+      "route_desc": null,
+      "route_id": "IDFM:C01795",
+      "route_long_name": "T8",
+      "route_short_name": "T8",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466198,
+      "onestop_id": "r-u09w-t3b",
+      "route_color": "00643C",
+      "route_desc": null,
+      "route_id": "IDFM:C01679",
+      "route_long_name": "T3b",
+      "route_short_name": "T3b",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466241,
+      "onestop_id": "r-u09t-t3a",
+      "route_color": "FF5A00",
+      "route_desc": null,
+      "route_id": "IDFM:C01391",
+      "route_long_name": "T3a",
+      "route_short_name": "T3a",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466258,
+      "onestop_id": "r-u09tm-t7",
+      "route_color": "6E491E",
+      "route_desc": null,
+      "route_id": "IDFM:C01774",
+      "route_long_name": "T7",
+      "route_short_name": "T7",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466483,
+      "onestop_id": "r-u09w-t1",
+      "route_color": "0055C8",
+      "route_desc": null,
+      "route_id": "IDFM:C01389",
+      "route_long_name": "T1",
+      "route_short_name": "T1",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466487,
+      "onestop_id": "r-u09t-t2",
+      "route_color": "A0006E",
+      "route_desc": null,
+      "route_id": "IDFM:C01390",
+      "route_long_name": "T2",
+      "route_short_name": "T2",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465568,
+      "onestop_id": "r-u09t-1",
+      "route_color": "FFBE00",
+      "route_desc": null,
+      "route_id": "IDFM:C01371",
+      "route_long_name": "1",
+      "route_short_name": "1",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465569,
+      "onestop_id": "r-u09w-2",
+      "route_color": "0055C8",
+      "route_desc": null,
+      "route_id": "IDFM:C01372",
+      "route_long_name": "2",
+      "route_short_name": "2",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465570,
+      "onestop_id": "r-u09w-3",
+      "route_color": "6E6E00",
+      "route_desc": null,
+      "route_id": "IDFM:C01373",
+      "route_long_name": "3",
+      "route_short_name": "3",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465574,
+      "onestop_id": "r-u09t-14",
+      "route_color": "640082",
+      "route_desc": null,
+      "route_id": "IDFM:C01384",
+      "route_long_name": "14",
+      "route_short_name": "14",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465575,
+      "onestop_id": "r-u09wn8-3b",
+      "route_color": "82C8E6",
+      "route_desc": null,
+      "route_id": "IDFM:C01386",
+      "route_long_name": "3B",
+      "route_short_name": "3B",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465576,
+      "onestop_id": "r-u09wn-7b",
+      "route_color": "82DC73",
+      "route_desc": null,
+      "route_id": "IDFM:C01387",
+      "route_long_name": "7B",
+      "route_short_name": "7B",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171465587,
+      "onestop_id": "r-u09t-7",
+      "route_color": "FF82B4",
+      "route_desc": null,
+      "route_id": "IDFM:C01377",
+      "route_long_name": "7",
+      "route_short_name": "7",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466346,
+      "onestop_id": "r-u09w-13",
+      "route_color": "82C8E6",
+      "route_desc": null,
+      "route_id": "IDFM:C01383",
+      "route_long_name": "13",
+      "route_short_name": "13",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466467,
+      "onestop_id": "r-u09tv-4",
+      "route_color": "A0006E",
+      "route_desc": null,
+      "route_id": "IDFM:C01374",
+      "route_long_name": "4",
+      "route_short_name": "4",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466468,
+      "onestop_id": "r-u09wn-5",
+      "route_color": "FF5A00",
+      "route_desc": null,
+      "route_id": "IDFM:C01375",
+      "route_long_name": "5",
+      "route_short_name": "5",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466469,
+      "onestop_id": "r-u09tv-6",
+      "route_color": "82DC73",
+      "route_desc": null,
+      "route_id": "IDFM:C01376",
+      "route_long_name": "6",
+      "route_short_name": "6",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466470,
+      "onestop_id": "r-u09t-8",
+      "route_color": "D282BE",
+      "route_desc": null,
+      "route_id": "IDFM:C01378",
+      "route_long_name": "8",
+      "route_short_name": "8",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466471,
+      "onestop_id": "r-u09t-9",
+      "route_color": "D2D200",
+      "route_desc": null,
+      "route_id": "IDFM:C01379",
+      "route_long_name": "9",
+      "route_short_name": "9",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466472,
+      "onestop_id": "r-u09t-10",
+      "route_color": "DC9600",
+      "route_desc": null,
+      "route_id": "IDFM:C01380",
+      "route_long_name": "10",
+      "route_short_name": "10",
+      "route_sort_order": null,
+      "route_text_color": "000000",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466473,
+      "onestop_id": "r-u09t-12",
+      "route_color": "00643C",
+      "route_desc": null,
+      "route_id": "IDFM:C01382",
+      "route_long_name": "12",
+      "route_short_name": "12",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "IDFM:Operator_100",
+        "agency_name": "RATP",
+        "id": 4134083,
+        "onestop_id": "o-u09-ratp"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 762,
+          "onestop_id": "f-u09-paris~metro~bus~tram"
+        },
+        "fetched_at": "2026-11-27T05:09:56.908892Z",
+        "id": 758371,
+        "sha1": "082e1c9a25547ac86af7bcda8584a71ff0917912"
+      },
+      "id": 171466474,
+      "onestop_id": "r-u09w-11",
+      "route_color": "6E491E",
+      "route_desc": null,
+      "route_id": "IDFM:C01381",
+      "route_long_name": "11",
+      "route_short_name": "11",
+      "route_sort_order": null,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    }
+  ]
+}
