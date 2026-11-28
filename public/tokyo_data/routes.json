@@ -1,0 +1,420 @@
+{
+  "routes": [
+    {
+      "agency": {
+        "agency_id": "toei",
+        "agency_name": "東京都交通局",
+        "id": 4083439,
+        "onestop_id": "o-xn77-東京都交通局"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8922,
+          "onestop_id": "f-toei~data~toei~train~gtfs~jp"
+        },
+        "fetched_at": "2026-11-21T12:33:53.876075Z",
+        "id": 755663,
+        "sha1": "e0b4bd1008b80816587c4e6c71344740b2d63efe"
+      },
+      "id": 169211314,
+      "onestop_id": "r-xn76-浅草線",
+      "route_color": "FF535F",
+      "route_desc": null,
+      "route_id": "1",
+      "route_long_name": "浅草線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "toei",
+        "agency_name": "東京都交通局",
+        "id": 4083439,
+        "onestop_id": "o-xn77-東京都交通局"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8922,
+          "onestop_id": "f-toei~data~toei~train~gtfs~jp"
+        },
+        "fetched_at": "2026-11-21T12:33:53.876075Z",
+        "id": 755663,
+        "sha1": "e0b4bd1008b80816587c4e6c71344740b2d63efe"
+      },
+      "id": 169211315,
+      "onestop_id": "r-xn77-三田線",
+      "route_color": "0067B0",
+      "route_desc": null,
+      "route_id": "2",
+      "route_long_name": "三田線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "toei",
+        "agency_name": "東京都交通局",
+        "id": 4083439,
+        "onestop_id": "o-xn77-東京都交通局"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8922,
+          "onestop_id": "f-toei~data~toei~train~gtfs~jp"
+        },
+        "fetched_at": "2026-11-21T12:33:53.876075Z",
+        "id": 755663,
+        "sha1": "e0b4bd1008b80816587c4e6c71344740b2d63efe"
+      },
+      "id": 169211316,
+      "onestop_id": "r-xn77-新宿線",
+      "route_color": "9FB01C",
+      "route_desc": null,
+      "route_id": "3",
+      "route_long_name": "新宿線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "toei",
+        "agency_name": "東京都交通局",
+        "id": 4083439,
+        "onestop_id": "o-xn77-東京都交通局"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8922,
+          "onestop_id": "f-toei~data~toei~train~gtfs~jp"
+        },
+        "fetched_at": "2026-11-21T12:33:53.876075Z",
+        "id": 755663,
+        "sha1": "e0b4bd1008b80816587c4e6c71344740b2d63efe"
+      },
+      "id": 169211317,
+      "onestop_id": "r-xn77-大江戸線",
+      "route_color": "CF3366",
+      "route_desc": null,
+      "route_id": "4",
+      "route_long_name": "大江戸線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+  {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500224,
+      "onestop_id": "r-xn77h-銀座線",
+      "route_color": "FF9500",
+      "route_desc": null,
+      "route_id": "1",
+      "route_long_name": "銀座線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500225,
+      "onestop_id": "r-xn77-丸ノ内線",
+      "route_color": "F62E36",
+      "route_desc": null,
+      "route_id": "2",
+      "route_long_name": "丸ノ内線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500226,
+      "onestop_id": "r-xn77-日比谷線",
+      "route_color": "B5B5AC",
+      "route_desc": null,
+      "route_id": "3",
+      "route_long_name": "日比谷線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500227,
+      "onestop_id": "r-xn77-東西線",
+      "route_color": "009BBF",
+      "route_desc": null,
+      "route_id": "4",
+      "route_long_name": "東西線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500228,
+      "onestop_id": "r-xn77-千代田線",
+      "route_color": "00BB85",
+      "route_desc": null,
+      "route_id": "5",
+      "route_long_name": "千代田線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500229,
+      "onestop_id": "r-xn77-有楽町線",
+      "route_color": "C1A470",
+      "route_desc": null,
+      "route_id": "6",
+      "route_long_name": "有楽町線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500230,
+      "onestop_id": "r-xn77-半蔵門線",
+      "route_color": "8F76D6",
+      "route_desc": null,
+      "route_id": "7",
+      "route_long_name": "半蔵門線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500231,
+      "onestop_id": "r-xn77-南北線",
+      "route_color": "00AC9B",
+      "route_desc": null,
+      "route_id": "8",
+      "route_long_name": "南北線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    },
+    {
+      "agency": {
+        "agency_id": "tokyometro",
+        "agency_name": "東京メトロ",
+        "id": 3842360,
+        "onestop_id": "o-xn77-東京メトロ"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 8923,
+          "onestop_id": "f-tokyometro~data~tokyometro~train~gtfs~jp"
+        },
+        "fetched_at": "2026-10-08T12:02:19.209293Z",
+        "id": 733024,
+        "sha1": "5e3fb027e16fea2158eebc1a60619959dfe555b7"
+      },
+      "id": 160500232,
+      "onestop_id": "r-xn77-副都心線",
+      "route_color": "9C5E31",
+      "route_desc": null,
+      "route_id": "9",
+      "route_long_name": "副都心線",
+      "route_short_name": null,
+      "route_sort_order": null,
+      "route_text_color": null,
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": null
+    }
+  ]
+}
