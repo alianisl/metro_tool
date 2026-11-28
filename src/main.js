@@ -141,9 +141,10 @@ async function initializeMap() {
         { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set()},
         { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set()},
         { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set()},
-        // { id: '', onestop_id: '', color: '', stops: new Set()},
-        // { id: '', onestop_id: '', color: '', stops: new Set()},
-        // { id: '', onestop_id: '', color: '', stops: new Set()},
+        // { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set()},
+        // { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set()},
+        // { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set()},
+        // { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set()},
     ];
 
     const route_segments = new Map(); // {from, {to, [{line_id, cooridnates},...]}} 
