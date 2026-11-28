@@ -2,19 +2,24 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 
+const decide_city = 3;
+
+
 const map = new maplibregl.Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/positron', //TODO change style
-    center: [-71.08, 42.35], //TODO change center coordinate
-    zoom: 11 //TODO change value
+    // center: [-71.08, 42.35], //boston TODO change center coordinate
+    // center: [2.236962, 48.891964], //paris TODO change center coordinate
+    center: [139.739993, 35.638715], //tokyo TODO change center coordinate
+    zoom: 9 //TODO change value
     }
 );
 
 map.addControl(new maplibregl.NavigationControl());
 
 // load JSON data
-async function loadRoute(filename) {
-    const response = await fetch(`/data/${filename}`);
+async function loadRoute(folder, filename) {
+    const response = await fetch(`/${folder}/${filename}`);
     if (!response.ok) {
         throw new Error(`Could not load ${filename}`);
     }
@@ -134,18 +139,64 @@ function segmentPattern(pattern_data, route_id) {
 
 
 async function initializeMap() {
-    const all_routes = await loadRoute('routes.json');
+    let routes = [];
+    let folder = '';
 
-    const routes = [
-        { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set()},
-        { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set()},
-        { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set()},
-        { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set()},
-        { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set()},
-        { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set()},
-        { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set()},
-        { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set()},
-    ];
+    if (decide_city === 1) {
+        // MBTA
+        routes = [
+            { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set()},
+            { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set()},
+            { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set()},
+            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set()},
+            { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set()},
+            { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set()},
+            { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set()},
+            { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set()},
+        ];
+        folder = 'mbta_data';
+    } else if (decide_city === 2) {
+        // RATP
+        routes = [
+            { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set()},
+            { id: '2', onestop_id: 'r-u09w-2', color: '', stops: new Set()},
+            { id: '3', onestop_id: 'r-u09w-3', color: '', stops: new Set()},
+            { id: '4', onestop_id: 'r-u09tv-4', color: '', stops: new Set()},
+            { id: '5', onestop_id: 'r-u09wn-5', color: '', stops: new Set()},
+            { id: '6', onestop_id: 'r-u09tv-6', color: '', stops: new Set()},
+            { id: '7', onestop_id: 'r-u09t-7', color: '', stops: new Set()},
+            { id: '8', onestop_id: 'r-u09t-8', color: '', stops: new Set()},
+            { id: '9', onestop_id: 'r-u09t-9', color: '', stops: new Set()},
+            { id: '10', onestop_id: 'r-u09t-10', color: '', stops: new Set()},
+            { id: '11', onestop_id: 'r-u09w-11', color: '', stops: new Set()},
+            { id: '12', onestop_id: 'r-u09t-12', color: '', stops: new Set()},
+            { id: '13', onestop_id: 'r-u09w-13', color: '', stops: new Set()},
+            { id: '14', onestop_id: 'r-u09t-14', color: '', stops: new Set()},
+            { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set()},
+            { id: '7B', onestop_id: 'r-u09wn-7b', color: '', stops: new Set()},
+        ];
+        folder = 'ratp_data';
+    } else {
+        // Tokyo
+        routes = [
+            { id: 'toei_1', onestop_id: 'r-xn76-浅草線', color: '', stops: new Set()},
+            { id: 'toei_2', onestop_id: 'r-xn77-三田線', color: '', stops: new Set()},
+            { id: 'toei_3', onestop_id: 'r-xn77-新宿線', color: '', stops: new Set()},
+            { id: 'toei_4', onestop_id: 'r-xn77-大江戸線', color: '', stops: new Set()},
+            { id: 'tokyometro_1', onestop_id: 'r-xn77h-銀座線', color: '', stops: new Set()},
+            { id: 'tokyometro_2', onestop_id: 'r-xn77-丸ノ内線', color: '', stops: new Set()},
+            { id: 'tokyometro_3', onestop_id: 'r-xn77-日比谷線', color: '', stops: new Set()},
+            { id: 'tokyometro_4', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_5', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_6', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_7', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_8', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_9', onestop_id: '', color: '', stops: new Set()},
+        ];
+        folder = 'tokyo_data';
+    }
+
+    const all_routes = await loadRoute(folder, 'routes.json');
 
     const route_segments = new Map(); // {from, {to, [{line_id, cooridnates},...]}} 
     // ^ segments include coordinates for stations at start and end
@@ -155,7 +206,7 @@ async function initializeMap() {
     // save hex color per line/route
     for (const route of routes)  {
         const found_route = all_routes.routes.find(
-            a_route => a_route.route_id === route.id
+            a_route => a_route.onestop_id === route.onestop_id
         );
 
         route.color = found_route ? found_route.route_color : 'FFFFFF';
@@ -164,7 +215,7 @@ async function initializeMap() {
     // draw all routes
     for (const route of routes)  {
         const lowercase_id = route.id.toLowerCase();
-        const route_data = await loadRoute(`${lowercase_id}.json`);
+        const route_data = await loadRoute(folder,`${lowercase_id}.json`);
 
         // segment route coordinates by "stop"/station
         for (const patt of route_data.routes[0].patterns) {
