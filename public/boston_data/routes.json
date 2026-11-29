@@ -1,0 +1,260 @@
+{
+  "routes": [
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050436,
+      "onestop_id": "r-drt2-redline",
+      "route_color": "DA291C",
+      "route_desc": "Rapid Transit",
+      "route_id": "Red",
+      "route_long_name": "Red Line",
+      "route_short_name": null,
+      "route_sort_order": 10010,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": "https://www.mbta.com/schedules/Red"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050438,
+      "onestop_id": "r-drt2-orangeline",
+      "route_color": "ED8B00",
+      "route_desc": "Rapid Transit",
+      "route_id": "Orange",
+      "route_long_name": "Orange Line",
+      "route_short_name": null,
+      "route_sort_order": 10020,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": "https://www.mbta.com/schedules/Orange"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050443,
+      "onestop_id": "r-drt3p-blueline",
+      "route_color": "003DA5",
+      "route_desc": "Rapid Transit",
+      "route_id": "Blue",
+      "route_long_name": "Blue Line",
+      "route_short_name": null,
+      "route_sort_order": 10040,
+      "route_text_color": "FFFFFF",
+      "route_type": 1,
+      "route_type_basic": 1,
+      "route_url": "https://www.mbta.com/schedules/Blue"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050437,
+      "onestop_id": "r-drt2q-mattapanline",
+      "route_color": "DA291C",
+      "route_desc": "Rapid Transit",
+      "route_id": "Mattapan",
+      "route_long_name": "Mattapan Line",
+      "route_short_name": null,
+      "route_sort_order": 10011,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": "https://www.mbta.com/schedules/Mattapan"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050439,
+      "onestop_id": "r-drt2-b",
+      "route_color": "00843D",
+      "route_desc": "Rapid Transit",
+      "route_id": "Green-B",
+      "route_long_name": "Green Line B",
+      "route_short_name": "B",
+      "route_sort_order": 10032,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": "https://www.mbta.com/schedules/Green-B"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050440,
+      "onestop_id": "r-drt2-c",
+      "route_color": "00843D",
+      "route_desc": "Rapid Transit",
+      "route_id": "Green-C",
+      "route_long_name": "Green Line C",
+      "route_short_name": "C",
+      "route_sort_order": 10033,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": "https://www.mbta.com/schedules/Green-C"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050441,
+      "onestop_id": "r-drt2-d",
+      "route_color": "00843D",
+      "route_desc": "Rapid Transit",
+      "route_id": "Green-D",
+      "route_long_name": "Green Line D",
+      "route_short_name": "D",
+      "route_sort_order": 10034,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": "https://www.mbta.com/schedules/Green-D"
+    },
+    {
+      "agency": {
+        "agency_id": "1",
+        "agency_name": "MBTA",
+        "id": 4126495,
+        "onestop_id": "o-drt-mbta"
+      },
+      "cemv_support": null,
+      "continuous_drop_off": null,
+      "continuous_pickup": null,
+      "feed_version": {
+        "feed": {
+          "id": 24,
+          "onestop_id": "f-drt-mbta"
+        },
+        "fetched_at": "2026-11-26T11:20:59.075776Z",
+        "id": 757939,
+        "sha1": "5e9c52479b8e57f47068458ec6e0752e2c58374f"
+      },
+      "id": 171050442,
+      "onestop_id": "r-drt2-e",
+      "route_color": "00843D",
+      "route_desc": "Rapid Transit",
+      "route_id": "Green-E",
+      "route_long_name": "Green Line E",
+      "route_short_name": "E",
+      "route_sort_order": 10035,
+      "route_text_color": "FFFFFF",
+      "route_type": 0,
+      "route_type_basic": 0,
+      "route_url": "https://www.mbta.com/schedules/Green-E"
+    }
+  ]
+}

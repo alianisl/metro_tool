@@ -2,16 +2,16 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 
-const decide_city = 3;
+const decide_city = 2;
 
 
 const map = new maplibregl.Map({
     container: 'map',
-    style: 'https://tiles.openfreemap.org/styles/positron', //TODO change style
+    style: 'https://tiles.openfreemap.org/styles/dark', //TODO change style
     // center: [-71.08, 42.35], //boston TODO change center coordinate
-    // center: [2.236962, 48.891964], //paris TODO change center coordinate
-    center: [139.739993, 35.638715], //tokyo TODO change center coordinate
-    zoom: 9 //TODO change value
+    center: [2.236962, 48.891964], //paris TODO change center coordinate
+    // center: [139.739993, 35.638715], //tokyo TODO change center coordinate
+    zoom: 10 //TODO change value
     }
 );
 
@@ -53,7 +53,7 @@ async function drawRoute(route_coordinates, route_name, route_color) {
         },
         paint: {
             'line-color': `#${route_color}`,
-            'line-width': 5,
+            'line-width': 3,
             'line-opacity': 1
         }
     });
@@ -78,13 +78,14 @@ function drawStations(stations) {
         type: 'circle',
         source: 'stations',
         paint: {
-            'circle-radius': ['case', ['>', ['get', 'line_count'], 1], 7, 5],
-            'circle-color': '#ffffff',
-            'circle-stroke-width': 2
+            'circle-radius': ['case', ['>', ['get', 'line_count'], 1], 5, 2],
+            'circle-color': '#FFFFFF00',
+            'circle-stroke-color': '#FFFFFF',
+            'circle-stroke-width': 1,
         }
     });
 
-    // optional labels
+    // labels
     map.addLayer({
         id: 'stations_labels',
         type: 'symbol',
@@ -143,7 +144,7 @@ async function initializeMap() {
     let folder = '';
 
     if (decide_city === 1) {
-        // MBTA
+        // MBTA // onestop_id: 'o-drt-mbta'
         routes = [
             { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set()},
             { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set()},
@@ -154,9 +155,9 @@ async function initializeMap() {
             { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set()},
             { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set()},
         ];
-        folder = 'mbta_data';
+        folder = 'boston_data';
     } else if (decide_city === 2) {
-        // RATP
+        // RATP // onestop_id: 'o-u09-ratp'
         routes = [
             { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set()},
             { id: '2', onestop_id: 'r-u09w-2', color: '', stops: new Set()},
@@ -175,9 +176,10 @@ async function initializeMap() {
             { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set()},
             { id: '7B', onestop_id: 'r-u09wn-7b', color: '', stops: new Set()},
         ];
-        folder = 'ratp_data';
+        folder = 'paris_data';
     } else {
-        // Tokyo
+        // Toei // onestop_id: 'o-xn77-東京都交通局'
+        // Tokyo Metro // onestop_id: 'o-xn77-東京メトロ'
         routes = [
             { id: 'toei_1', onestop_id: 'r-xn76-浅草線', color: '', stops: new Set()},
             { id: 'toei_2', onestop_id: 'r-xn77-三田線', color: '', stops: new Set()},
@@ -186,12 +188,12 @@ async function initializeMap() {
             { id: 'tokyometro_1', onestop_id: 'r-xn77h-銀座線', color: '', stops: new Set()},
             { id: 'tokyometro_2', onestop_id: 'r-xn77-丸ノ内線', color: '', stops: new Set()},
             { id: 'tokyometro_3', onestop_id: 'r-xn77-日比谷線', color: '', stops: new Set()},
-            { id: 'tokyometro_4', onestop_id: '', color: '', stops: new Set()},
-            { id: 'tokyometro_5', onestop_id: '', color: '', stops: new Set()},
-            { id: 'tokyometro_6', onestop_id: '', color: '', stops: new Set()},
-            { id: 'tokyometro_7', onestop_id: '', color: '', stops: new Set()},
-            { id: 'tokyometro_8', onestop_id: '', color: '', stops: new Set()},
-            { id: 'tokyometro_9', onestop_id: '', color: '', stops: new Set()},
+            { id: 'tokyometro_4', onestop_id: 'r-xn77-東西線', color: '', stops: new Set()},
+            { id: 'tokyometro_5', onestop_id: 'r-xn77-千代田線', color: '', stops: new Set()},
+            { id: 'tokyometro_6', onestop_id: 'r-xn77-有楽町線', color: '', stops: new Set()},
+            { id: 'tokyometro_7', onestop_id: 'r-xn77-半蔵門線', color: '', stops: new Set()},
+            { id: 'tokyometro_8', onestop_id: 'r-xn77-南北線', color: '', stops: new Set()},
+            { id: 'tokyometro_9', onestop_id: 'r-xn77-副都心線', color: '', stops: new Set()},
         ];
         folder = 'tokyo_data';
     }
