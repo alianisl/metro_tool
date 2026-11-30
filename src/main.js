@@ -335,6 +335,37 @@ function snapToStations() {
     }
 }
 
+// Each piece of track appears several times in the data: once per direction, and once
+// per branch where branches share track (Boston's Green B/C/D/E downtown). Their recorded
+// shapes differ slightly, which drew as several thin strands side by side. Pieces that
+// join the same two stations in the same color now all use one shape (the shortest).
+// Different-colored lines keep their own shapes, so parallel lines stay visible.
+function mergeDuplicateTracks() {
+    const pieceKey = (from, to, line_id) =>
+        [from, to].sort().join(' | ') + ' | ' + lineColor(line_id);
+    const forwards = (from, to, coordinates) =>
+        from < to ? coordinates : [...coordinates].reverse();   // same direction for every copy
+
+    const chosen = new Map(); // key -> one shape, running from the alphabetically first station
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                const key = pieceKey(from, to, ent.line_id);
+                const shape = forwards(from, to, ent.coordinates);
+                if (!chosen.has(key) || trackKm(shape) < trackKm(chosen.get(key))) chosen.set(key, shape);
+            }
+        }
+    }
+
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                ent.coordinates = forwards(from, to, chosen.get(pieceKey(from, to, ent.line_id)));
+            }
+        }
+    }
+}
+
 // shift a line so its first point lands on `start` and its last on `end`,
 // spreading the shift smoothly along the line (no kinks)
 function bendToFit(coordinates, start, end) {
@@ -431,6 +462,7 @@ async function initializeMap() {
 
     cleanUpSegments();
     snapToStations();
+    mergeDuplicateTracks();
 
     // draw all routes from their cleaned-up pieces, so the map matches what letters use
     for (const route of routes) {
