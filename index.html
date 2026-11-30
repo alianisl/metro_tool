@@ -15,10 +15,28 @@
             <div id="city-buttons"></div>
             <div id="letter-buttons"></div>
             <label><input type="checkbox" id="color-network"> Color all lines</label>
+            <label><input type="checkbox" id="plain-map"> Hide streets and place names</label>
             <div class="row">
                 <button id="replay">Replay</button>
                 <button id="record">Record video</button>
                 <button id="save-svg">Save SVG</button>
+            </div>
+            <div class="row build-row">
+                <button id="build-toggle">Build a letter</button>
+            </div>
+            <div id="build-panel" hidden>
+                <label class="build-name">Letter <input id="build-name" value="A" maxlength="3"></label>
+                <p class="hint">Click stations in the order you ride them. Yellow = stations you can reach without changing trains.</p>
+                <div class="row">
+                    <button id="build-undo">Undo</button>
+                    <button id="build-stroke">New stroke</button>
+                    <button id="build-clear">Clear</button>
+                </div>
+                <div class="row">
+                    <button id="build-play">Play</button>
+                    <button id="build-copy">Copy for letters.js</button>
+                </div>
+                <textarea id="build-code" readonly rows="5" placeholder="Your letter's stations show up here"></textarea>
             </div>
             <p id="status"></p>
         </div>

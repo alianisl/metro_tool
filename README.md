@@ -42,6 +42,16 @@ L: [
 - You can skip stations on the same line: `['Alewife', 'Harvard']` fills in Davis and Porter.
 - Mistakes (misspelled station, stations no line connects) show up as an error in the panel.
 
+### Build mode (easiest way to make a letter)
+
+1. Pick the city, then click **Build a letter** in the panel.
+2. Click stations in the order you'd ride them. Hover a station to see its name.
+   Yellow stations are the ones you can reach from where you are without changing trains, so every letter follows the rules.
+3. **New stroke** = get off the train and start somewhere else. **Undo** removes the last station.
+4. Type the letter's name, click **Copy for letters.js**, and paste it inside that city's section of `src/letters.js`.
+
+To edit an existing letter: click its button, then **Build a letter** (with an empty draft; use **Clear** first if needed).
+
 You can also try letters from the browser console (Cmd + Option + J) without editing files:
 
 ```js

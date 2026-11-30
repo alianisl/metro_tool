@@ -196,36 +196,162 @@ function drawStations(stations) {
     });
 }
 
+// where along segment a-b (0 = at a, 1 = at b) is closest to point p
+function closestFraction(p, a, b) {
+    const kx = Math.cos(a[1] * Math.PI / 180); // longitude degrees are shorter than latitude degrees
+    const dx = (b[0] - a[0]) * kx;
+    const dy = b[1] - a[1];
+    const length2 = dx * dx + dy * dy;
+    if (length2 === 0) return 0;
+    const t = ((p[0] - a[0]) * kx * dx + (p[1] - a[1]) * dy) / length2;
+    return Math.min(1, Math.max(0, t));
+}
+
+// Cut one trip pattern's track into one piece per pair of consecutive stops.
+// Each stop is matched to the closest point ON the track, not just the closest corner
+// point: the data often has long straight stretches between corners, so a station's
+// nearest corner can be hundreds of meters (or kilometers) away. Matching searches
+// forward from the previous stop, with a small penalty for skipping ahead along the
+// track so it doesn't jump to a later pass near the same spot.
+const SKIP_PENALTY = 0.01; // per km of track skipped
+
 function segmentPattern(pattern_data, route_id) {
     const coord = pattern_data.shapes[0].geometry.coordinates;
     const stops = pattern_data.stops;
+    if (coord.length < 2) return [];
 
-    // index for each stop, always search ahead
-    let from_ix = 0;
-    const ix = stops.map(stop => {
-        let best_ix = from_ix, best_dist = Infinity;
-        const [x, y] = stop.geometry.coordinates;
+    const totals = cumulativeKm(coord); // distance along the track at each corner point
 
-        // find closest match from all coordinate options (going forward)
-        for (let i = from_ix; i < coord.length; i++) {
-            const d = ((coord[i][0] - x)**2) + ((coord[i][1] - y)**2);
+    // where the previous stop matched: segment index + fraction along that segment
+    let from_ix = 0, from_t = 0;
 
-            if (d < best_dist) {
-                best_dist = d;
-                best_ix = i;
-            }
+    const matches = stops.map(stop => {
+        const p = stop.geometry.coordinates;
+        const start_km = totals[from_ix] + (totals[from_ix + 1] - totals[from_ix]) * from_t;
+        let best = null;
+
+        for (let i = from_ix; i < coord.length - 1; i++) {
+            let t = closestFraction(p, coord[i], coord[i + 1]);
+            if (i === from_ix) t = Math.max(t, from_t); // never go backwards
+
+            const point = [
+                coord[i][0] + (coord[i + 1][0] - coord[i][0]) * t,
+                coord[i][1] + (coord[i + 1][1] - coord[i][1]) * t
+            ];
+            const along_km = totals[i] + (totals[i + 1] - totals[i]) * t;
+            const cost = distanceKm(p, point) + SKIP_PENALTY * (along_km - start_km);
+
+            if (best === null || cost < best.cost) best = { i, t, point, cost };
         }
 
-        return (from_ix = best_ix);
+        from_ix = best.i;
+        from_t = best.t;
+        return best;
     });
 
-    // one segment for each consecutive pair of stops
-    return ix.slice(1).map((end, i) => ({
-        from: stops[i].stop_name,
-        to: stops[i + 1].stop_name,
+    // one segment for each consecutive pair of stops, starting and ending exactly at the stops
+    return matches.slice(1).map((end, k) => ({
+        from: stops[k].stop_name,
+        to: stops[k + 1].stop_name,
         line: route_id,
-        coordinates: coord.slice(ix[i], end + 1)
+        coordinates: [matches[k].point, ...coord.slice(matches[k].i + 1, end.i + 1), end.point]
     }));
+}
+
+const trackKm = coordinates => cumulativeKm(coordinates).at(-1);
+
+// Some trips in the source data have tracks that wander off: e.g. Paris Line 14 runs
+// from Chatelet all the way back to Orly before reaching Pyramides. A piece of track
+// that's much longer than the straight distance between its two stations is treated
+// as wrong: use the same piece from the other direction instead, or a straight line.
+function looksWrong(coordinates) {
+    const track = trackKm(coordinates);
+    const straight = distanceKm(coordinates[0], coordinates.at(-1));
+    return track > 3 * straight && track - straight > 0.5;
+}
+
+function cleanUpSegments() {
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                if (!looksWrong(ent.coordinates)) continue;
+
+                const reverse = route_segments.get(to)?.get(from)?.find(e => e.line_id === ent.line_id);
+                ent.coordinates = reverse && !looksWrong(reverse.coordinates)
+                    ? [...reverse.coordinates].reverse()
+                    : [ent.coordinates[0], ent.coordinates.at(-1)];
+                console.info(`[data] fixed a wandering piece of track: ${ent.line_id} ${from} -> ${to}`);
+            }
+        }
+    }
+}
+
+
+// A big station is really several platforms, one per line, sometimes hundreds of
+// meters apart (Tokyo's 新宿: ~490 m, Paris' Châtelet: ~360 m). To make lines meet at
+// stations the way they do on a transit map, every station gets ONE point (the middle
+// of where its lines reach it) and each piece of track is gently bent so it starts and
+// ends exactly there. Lines keep their real shape; only the ends shift a little.
+function snapToStations() {
+    // where each line's track reaches each station: station -> line -> [points]
+    const reach = new Map();
+    const add = (name, line_id, point) => {
+        if (!reach.has(name)) reach.set(name, new Map());
+        const by_line = reach.get(name);
+        if (!by_line.has(line_id)) by_line.set(line_id, []);
+        by_line.get(line_id).push(point);
+    };
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                add(from, ent.line_id, ent.coordinates[0]);
+                add(to, ent.line_id, ent.coordinates.at(-1));
+            }
+        }
+    }
+
+    // one point per station: average per line first, so every line counts equally
+    const average = points => [
+        points.reduce((sum, p) => sum + p[0], 0) / points.length,
+        points.reduce((sum, p) => sum + p[1], 0) / points.length
+    ];
+    const station_point = new Map();
+    for (const [name, by_line] of reach) {
+        station_point.set(name, average([...by_line.values()].map(average)));
+    }
+
+    // bend every piece so it runs from its "from" station point to its "to" station point
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                ent.coordinates = bendToFit(ent.coordinates, station_point.get(from), station_point.get(to));
+            }
+        }
+    }
+
+    // and put the station dots there
+    for (const [name, station] of stations) {
+        if (station_point.has(name)) station.coordinates = station_point.get(name);
+    }
+}
+
+// shift a line so its first point lands on `start` and its last on `end`,
+// spreading the shift smoothly along the line (no kinks)
+function bendToFit(coordinates, start, end) {
+    const totals = cumulativeKm(coordinates);
+    const length = totals.at(-1);
+    const first = coordinates[0];
+    const last = coordinates.at(-1);
+    const shift_start = [start[0] - first[0], start[1] - first[1]];
+    const shift_end = [end[0] - last[0], end[1] - last[1]];
+
+    return coordinates.map((point, i) => {
+        const f = length > 0 ? totals[i] / length : i / Math.max(coordinates.length - 1, 1);
+        return [
+            point[0] + shift_start[0] + (shift_end[0] - shift_start[0]) * f,
+            point[1] + shift_start[1] + (shift_end[1] - shift_start[1]) * f
+        ];
+    });
 }
 
 
@@ -241,7 +367,7 @@ async function initializeMap() {
         route.color = found_route ? found_route.route_color : 'FFFFFF';
     }
 
-    // draw all routes
+    // load all routes and cut them into station-to-station pieces
     for (const route of routes)  {
         const lowercase_id = route.id.toLowerCase();
 
@@ -253,53 +379,72 @@ async function initializeMap() {
             console.warn(`Skipping ${route.id}: no data in public/${city.folder}/${lowercase_id}.json yet`);
             continue;
         }
+        route.loaded = true;
 
         // segment route coordinates by "stop"/station
         for (const patt of route_data.routes[0].patterns) {
             const segments = segmentPattern(patt, route.id)
 
             for (const seg of segments) {
+                const from = canonicalName(seg.from);
+                const to = canonicalName(seg.to);
+
                 // outer key 'from'
-                if (!route_segments.has(seg.from)) {
-                    route_segments.set(seg.from, new Map());
+                if (!route_segments.has(from)) {
+                    route_segments.set(from, new Map());
                 }
-                const to_neighbors = route_segments.get(seg.from);
+                const to_neighbors = route_segments.get(from);
 
                 // inner key 'to'
-                if (!to_neighbors.has(seg.to)) {
-                    to_neighbors.set(seg.to, []);
+                if (!to_neighbors.has(to)) {
+                    to_neighbors.set(to, []);
                 }
-                const entries = to_neighbors.get(seg.to);
+                const entries = to_neighbors.get(to);
 
-                // only add each pattern segment once
-                if (!entries.some(ent => ent.line_id === route.id)) {
+                // one entry per line; if several patterns cover this piece, keep the shortest
+                // copy (a wandering track in the data is always longer than the real one)
+                const existing = entries.find(ent => ent.line_id === route.id);
+                if (!existing) {
                     entries.push({ line_id: route.id, coordinates: seg.coordinates });
+                } else if (trackKm(seg.coordinates) < trackKm(existing.coordinates)) {
+                    existing.coordinates = seg.coordinates;
                 }
             }
 
             for (const stop of patt.stops) {
                 route.stops.add(stop);
+                const name = canonicalName(stop.stop_name);
 
                 // TODO alter code
-                if (!stations.has(stop.stop_name)) {
-                    stations.set(stop.stop_name, {
-                        name: stop.stop_name,
+                if (!stations.has(name)) {
+                    stations.set(name, {
+                        name: name,
                         coordinates: stop.geometry.coordinates,
                         lines: new Set()
                     });
                 }
 
-                stations.get(stop.stop_name).lines.add(route.id);
+                stations.get(name).lines.add(route.id);
             }
         }
+    }
 
-        // combine all geometries from patterns
-        const route_geometries = []
-        for (const pattern of route_data.routes[0].patterns) {
-            route_geometries.push(pattern.shapes[0].geometry);
+    cleanUpSegments();
+    snapToStations();
+
+    // draw all routes from their cleaned-up pieces, so the map matches what letters use
+    for (const route of routes) {
+        if (!route.loaded) continue;
+
+        const pieces = [];
+        for (const to_neighbors of route_segments.values()) {
+            for (const entries of to_neighbors.values()) {
+                for (const ent of entries) {
+                    if (ent.line_id === route.id) pieces.push(ent.coordinates);
+                }
+            }
         }
-
-        drawRoute(route_geometries.map(g => g.coordinates), `${lowercase_id}`, route.color);
+        drawRoute(pieces, route.id.toLowerCase(), route.color);
     }
 
     drawStations(stations);
@@ -310,7 +455,7 @@ async function initializeMap() {
 // ---------------------------------------------------------------------------
 
 const LETTER_LINE_WIDTH = 6;
-const MUTED_LINE_COLOR = '555555'; // network color while a letter is shown
+const MUTED_LINE_COLOR = '8c8c8c'; // network color while a letter is shown (light enough to see on the dark map)
 const FIT_PADDING = { top: 60, bottom: 60, left: 280, right: 60 }; // left leaves room for the panel
 
 let letter_layer_ids = []; // source ids of the letter currently on the map
@@ -322,11 +467,34 @@ function lineColor(line_id) {
     return route ? route.color : 'FFFFFF';
 }
 
-function checkStation(name) {
-    if (stations.has(name)) return;
+// for "did you mean": ignore case, accents, and kanji/kana variants the data spells differently
+// (e.g. the Tokyo data writes 麴町, most keyboards type 麹町)
+function looseName(name) {
+    return name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/麹/g, '麴').replace(/ヶ/g, 'ケ').replace(/髙/g, '高').replace(/﨑/g, '崎');
+}
 
-    const guess = [...stations.keys()].find(s => s.toLowerCase() === name.toLowerCase()
-        || s.toLowerCase().startsWith(name.toLowerCase().split(' ')[0]));
+// The same station can be spelled slightly differently by different operators
+// (Tokyo: Toei writes 市ヶ谷, Tokyo Metro writes 市ケ谷). Those are treated as one
+// station, so you can transfer there, and either spelling works in letters.js.
+const station_aliases = new Map(); // loose spelling -> the name the station goes by
+
+function canonicalName(name) {
+    const loose = looseName(name);
+    if (!station_aliases.has(loose)) station_aliases.set(loose, name);
+    return station_aliases.get(loose);
+}
+
+// the station's name as used in route_segments/stations (accepts other spellings)
+function resolveStation(name) {
+    if (stations.has(name)) return name;
+
+    const loose = looseName(name);
+    const alias = station_aliases.get(loose);
+    if (alias && stations.has(alias)) return alias;
+
+    const guess = [...stations.keys()].find(s => looseName(s) === loose)
+        ?? [...stations.keys()].find(s => looseName(s).startsWith(loose.split(' ')[0]));
     throw new Error(`Unknown station "${name}".` + (guess ? ` Did you mean "${guess}"?` : ''));
 }
 
@@ -382,10 +550,8 @@ function buildStroke(station_list) {
     let current_line = null; // prefer staying on the same train
 
     for (let i = 0; i < station_list.length - 1; i++) {
-        const from = station_list[i];
-        const to = station_list[i + 1];
-        checkStation(from);
-        checkStation(to);
+        const from = resolveStation(station_list[i]);
+        const to = resolveStation(station_list[i + 1]);
         if (from === to) continue;
 
         // outer key: from, inner key: to
@@ -401,11 +567,19 @@ function buildStroke(station_list) {
             const entry = entries.find(ent => ent.line_id === current_line) ?? entries[0];
             current_line = entry.line_id;
 
+            // Pieces meet exactly at stations (see snapToStations); this is only a safety
+            // net that joins any leftover gap so the stroke always stays in one piece.
+            let coordinates = entry.coordinates;
+            const previous = segments.at(-1);
+            if (previous && distanceKm(previous.coordinates.at(-1), coordinates[0]) > 0.005) {
+                coordinates = [previous.coordinates.at(-1), ...coordinates];
+            }
+
             segments.push({
                 from: path[k],
                 to: path[k + 1],
                 line_id: entry.line_id,
-                coordinates: entry.coordinates,
+                coordinates,
                 color: lineColor(entry.line_id)
             });
         }
@@ -615,7 +789,8 @@ function setStatus(text, is_error = false) {
 
 function updateNetworkColor() {
     const show_color = document.getElementById('color-network').checked;
-    setNetworkMuted(current_letter !== null && !show_color);
+    const letter_on_screen = current_letter !== null || build.active;
+    setNetworkMuted(letter_on_screen && !show_color);
 }
 
 async function showLetter(key) {
@@ -666,11 +841,15 @@ function buildPanel() {
         button.textContent = key;
         button.dataset.letter = key;
         // clicking the letter that's showing turns it off (toggle)
-        button.addEventListener('click', () => showLetter(current_letter === key ? null : key));
+        button.addEventListener('click', () => {
+            if (build.active) setBuildMode(false);
+            showLetter(current_letter === key ? null : key);
+        });
         container.appendChild(button);
     }
 
     document.getElementById('color-network').addEventListener('change', updateNetworkColor);
+    document.getElementById('plain-map').addEventListener('change', event => setPlainMap(event.target.checked));
 
     document.getElementById('replay').addEventListener('click', () => {
         if (current_letter !== null) showLetter(current_letter);
@@ -707,13 +886,272 @@ function buildPanel() {
 }
 
 
+// ---------------------------------------------------------------------------
+// Plain map: hide the basemap's streets, buildings and place names
+// (keeps the background and water, so rivers and coastlines still show)
+// ---------------------------------------------------------------------------
+
+let basemap_layers = []; // filled in when the map loads, before our own layers are added
+
+function rememberBasemapLayers() {
+    basemap_layers = map.getStyle().layers.map(layer => ({
+        id: layer.id,
+        visibility: layer.layout?.visibility ?? 'visible',
+        keep: layer.type === 'background' || ['water', 'waterway'].includes(layer['source-layer'])
+    }));
+}
+
+function setPlainMap(plain) {
+    for (const layer of basemap_layers) {
+        if (layer.keep) continue;
+        map.setLayoutProperty(layer.id, 'visibility', plain ? 'none' : layer.visibility);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Build mode: click stations on the map to design a letter
+// ---------------------------------------------------------------------------
+
+const build = {
+    active: false,
+    strokes: [],        // stations clicked, one list per stroke: [['Harvard', 'Davis'], ...]
+    new_stroke: true    // true = the next click starts a new stroke
+};
+
+const BUILD_HIGHLIGHT = '#ffd400'; // reachable stations + current station
+const station_popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+
+// every station you can ride to from `from` without changing trains
+// (any line through `from`, either direction) - these are the stations you're allowed to click next
+function reachableStations(from) {
+    const reachable = new Set();
+
+    for (const line_id of stations.get(from).lines) {
+        const seen = new Set([from]);
+        const queue = [from];
+        while (queue.length > 0) {
+            const here = queue.shift();
+            for (const [next, entries] of route_segments.get(here) ?? []) {
+                if (!seen.has(next) && entries.some(ent => ent.line_id === line_id)) {
+                    seen.add(next);
+                    reachable.add(next);
+                    queue.push(next);
+                }
+            }
+        }
+    }
+    return reachable;
+}
+
+function buildStrokesToDraw() {
+    return build.strokes.filter(stroke => stroke.length >= 2);
+}
+
+// the letter as text, ready to paste into src/letters.js
+function buildCode() {
+    const raw_name = document.getElementById('build-name').value.trim() || 'A';
+    const name = /^[A-Za-z]$/.test(raw_name) ? raw_name : JSON.stringify(raw_name);
+    const lines = buildStrokesToDraw().map(stroke =>
+        `            [${stroke.map(station => JSON.stringify(station)).join(', ')}],`);
+    return `        ${name}: [\n${lines.join('\n')}\n        ],`;
+}
+
+function refreshBuild() {
+    // preview of the strokes so far
+    const strokes = buildStrokesToDraw();
+    if (build.active) {
+        if (strokes.length > 0) drawLetter(strokes, { name: 'build', fit: false });
+        else clearLetter();
+    }
+
+    // highlight the current station and where you can go from it
+    const last_stroke = build.strokes.at(-1);
+    const current = !build.new_stroke && last_stroke ? last_stroke.at(-1) : null;
+    const reachable = current ? [...reachableStations(current)] : [];
+    map.setFilter('build_reachable', ['in', ['get', 'name'], ['literal', build.active ? reachable : []]]);
+    map.setFilter('build_current', ['==', ['get', 'name'], build.active && current ? current : '']);
+
+    // less clutter: only name the stations you can go to next, and fade the other station circles
+    const focus = build.active && current ? [current, ...reachable] : null;
+    const in_focus = ['in', ['get', 'name'], ['literal', focus ?? []]];
+    map.setFilter('stations_labels', focus ? in_focus : null);
+    map.setLayerZoomRange('stations_labels', focus ? 0 : 12, 24);
+    map.setPaintProperty('stations_layer', 'circle-stroke-opacity', focus ? ['case', in_focus, 1, 0.3] : 1);
+
+    document.getElementById('build-code').value = strokes.length > 0 ? buildCode() : '';
+
+    if (!build.active) return;
+    if (current) {
+        setStatus(`Stroke ${build.strokes.length}: at ${current}. Click a highlighted station, or "New stroke".`);
+    } else {
+        setStatus(build.strokes.length === 0
+            ? 'Click a station to start the first stroke.'
+            : `Click a station to start stroke ${build.strokes.length + 1}.`);
+    }
+}
+
+function onBuildClick(name) {
+    if (build.new_stroke || build.strokes.length === 0) {
+        build.strokes.push([name]);
+        build.new_stroke = false;
+        return refreshBuild();
+    }
+
+    const stroke = build.strokes.at(-1);
+    if (stroke.at(-1) === name) return;
+
+    try {
+        buildStroke([...stroke, name]); // same rules check drawLetter uses
+    } catch (err) {
+        setStatus(err.message, true);
+        return;
+    }
+    stroke.push(name);
+    refreshBuild();
+}
+
+function setBuildMode(on) {
+    build.active = on;
+    document.getElementById('build-panel').hidden = !on;
+    document.getElementById('build-toggle').classList.toggle('active', on);
+    map.setLayoutProperty('stations_hit', 'visibility', on ? 'visible' : 'none');
+    station_popup.remove();
+
+    // plain map while building (you can still switch it off); back to how it was afterwards
+    const plain_checkbox = document.getElementById('plain-map');
+    if (on) {
+        build.plain_before = plain_checkbox.checked;
+        plain_checkbox.checked = true;
+    } else {
+        plain_checkbox.checked = build.plain_before ?? plain_checkbox.checked;
+    }
+    setPlainMap(plain_checkbox.checked);
+
+    if (on) {
+        // start from the letter on screen if there's no draft yet (so you can edit it)
+        if (build.strokes.length === 0 && current_letter !== null) {
+            const letter = letters[current_letter];
+            build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
+            build.new_stroke = false;
+            document.getElementById('build-name').value = current_letter;
+        }
+        current_letter = null;
+        document.querySelectorAll('#letter-buttons button').forEach(b => b.classList.remove('active'));
+        refreshBuild();
+    } else {
+        clearLetter();
+        refreshBuild();
+        setStatus('');
+    }
+    updateNetworkColor();
+}
+
+function setUpBuildMode() {
+    // big invisible circles so small stations are easy to click
+    map.addLayer({
+        id: 'stations_hit',
+        type: 'circle',
+        source: 'stations',
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 10, 'circle-opacity': 0 }
+    });
+    map.addLayer({
+        id: 'build_reachable',
+        type: 'circle',
+        source: 'stations',
+        filter: ['in', ['get', 'name'], ['literal', []]],
+        paint: { 'circle-radius': 4, 'circle-color': BUILD_HIGHLIGHT, 'circle-opacity': 0.8 }
+    }, 'stations_hit');
+    map.addLayer({
+        id: 'build_current',
+        type: 'circle',
+        source: 'stations',
+        filter: ['==', ['get', 'name'], ''],
+        paint: { 'circle-radius': 9, 'circle-color': '#00000000', 'circle-stroke-color': BUILD_HIGHLIGHT, 'circle-stroke-width': 3 }
+    }, 'stations_hit');
+
+    // click: pick the station closest to the mouse
+    map.on('click', 'stations_hit', event => {
+        const point = event.point;
+        const nearest = event.features
+            .map(f => ({ name: f.properties.name, d: map.project(f.geometry.coordinates).dist(point) }))
+            .sort((a, b) => a.d - b.d)[0];
+        if (nearest) onBuildClick(nearest.name);
+    });
+
+    // hover: show the station name
+    map.on('mousemove', 'stations_hit', event => {
+        map.getCanvas().style.cursor = 'pointer';
+        const feature = event.features[0];
+        station_popup.setLngLat(feature.geometry.coordinates).setText(feature.properties.name).addTo(map);
+    });
+    map.on('mouseleave', 'stations_hit', () => {
+        map.getCanvas().style.cursor = '';
+        station_popup.remove();
+    });
+    // hide the name when the mouse leaves the map or the map moves
+    map.on('mouseout', () => station_popup.remove());
+    map.on('movestart', () => station_popup.remove());
+    document.getElementById('panel').addEventListener('mouseenter', () => station_popup.remove());
+
+    document.getElementById('build-toggle').addEventListener('click', () => setBuildMode(!build.active));
+
+    document.getElementById('build-undo').addEventListener('click', () => {
+        if (build.new_stroke && build.strokes.length > 0) {
+            build.new_stroke = false;          // undo pressing "New stroke"
+        } else if (build.strokes.length > 0) {
+            build.strokes.at(-1).pop();
+            if (build.strokes.at(-1).length === 0) {
+                build.strokes.pop();
+                build.new_stroke = build.strokes.length === 0;
+            }
+        }
+        refreshBuild();
+    });
+
+    document.getElementById('build-stroke').addEventListener('click', () => {
+        if (build.strokes.length > 0) build.new_stroke = true;
+        refreshBuild();
+    });
+
+    document.getElementById('build-clear').addEventListener('click', () => {
+        build.strokes = [];
+        build.new_stroke = true;
+        refreshBuild();
+    });
+
+    document.getElementById('build-play').addEventListener('click', async () => {
+        const strokes = buildStrokesToDraw();
+        if (strokes.length === 0) return setStatus('Click at least two stations first.', true);
+        await animateLetter(strokes, { name: 'build' });
+        refreshBuild();
+    });
+
+    document.getElementById('build-copy').addEventListener('click', async () => {
+        const code = document.getElementById('build-code').value;
+        if (!code) return setStatus('Click at least two stations first.', true);
+        try {
+            await navigator.clipboard.writeText(code);
+        } catch {
+            document.getElementById('build-code').select(); // fallback: select it so Cmd+C works
+            return setStatus('Press Cmd + C to copy the selected text.');
+        }
+        setStatus(`Copied! Paste it inside the ${city_key} section of src/letters.js.`);
+    });
+
+    document.getElementById('build-name').addEventListener('input', refreshBuild);
+}
+
+
 map.on('load', async () => {
+    rememberBasemapLayers();
     await initializeMap();
     buildPanel();
+    setUpBuildMode();
 
     // handy for designing letters from the browser console, e.g.
     //   metro.drawLetter(['Alewife', 'Davis', 'Porter'])
     //   metro.animateLetter([['Oak Grove', 'Wellington'], ['Central', 'Park Street']], { km_per_second: 1 })
     //   metro.route_segments.get('Park Street')   // where can you ride from here?
-    window.metro = { drawLetter, animateLetter, clearLetter, buildLetter, route_segments, stations, routes };
+    window.metro = { map, drawLetter, animateLetter, clearLetter, buildLetter, route_segments, stations, routes, build };
 });

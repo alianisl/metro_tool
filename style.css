@@ -14,7 +14,7 @@ body {
     position: absolute;
     top: 12px;
     left: 12px;
-    width: 220px;
+    width: 240px;
     padding: 12px 14px;
     background: rgba(255, 255, 255, 0.94);
     border-radius: 8px;
@@ -71,13 +71,63 @@ body {
 
 #panel label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
+}
+
+#panel label + .row {
+    margin-top: 10px;
 }
 
 #panel .row {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+}
+
+/* build mode */
+#panel .build-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e2e2;
+}
+
+#build-panel {
+    margin-top: 10px;
+}
+
+#build-panel .row {
+    margin-bottom: 6px;
+}
+
+#panel .build-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+#build-name {
+    width: 48px;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#panel .hint {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 12px;
+}
+
+#build-code {
+    box-sizing: border-box;
+    width: 100%;
+    font: 11px/1.4 ui-monospace, Menlo, monospace;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px;
+    resize: vertical;
 }
 
 #status {

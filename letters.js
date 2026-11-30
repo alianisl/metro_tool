@@ -1,6 +1,8 @@
 // Letter definitions: which stations each letter's path rides through.
 // One section per city (boston / paris / tokyo, matching CITIES in main.js).
 //
+// Easiest way to make one: "Build a letter" in the panel, then paste what it copies here.
+//
 // A letter is a list of strokes. A stroke is one continuous ride, written as
 // the stations you pass through in order. Starting a new stroke = "get off the
 // train and start again at step 1" from the rules.
@@ -22,34 +24,16 @@
 
 export const LETTERS = {
     boston: {
-        // one line (Orange), straight north-south
-        I: [
-            ['Oak Grove', 'Malden Center', 'Wellington', 'Assembly', 'Sullivan Square'],
-        ],
-
-        // transfer at Ashmont: Red Line south, then the Mattapan trolley west
-        J: [
-            ['Savin Hill', 'Fields Corner', 'Shawmut', 'Ashmont',
-             'Cedar Grove', 'Butler', 'Milton', 'Central Avenue', 'Valley Road', 'Capen Street', 'Mattapan'],
-        ],
-
-        // two strokes, two colors: Orange top-to-bottom, then Red west-to-east
-        t: [
-            ['Sullivan Square', 'Community College', 'North Station', 'Haymarket', 'State',
-             'Downtown Crossing', 'Chinatown', 'Tufts Medical Center'],
-            ['Central', 'Kendall/MIT', 'Charles/MGH', 'Park Street', 'Downtown Crossing', 'South Station'],
-        ],
-
-        // shorthand: only the end stations, the in-between Red Line stops are filled in
-        7: [
-            ['Alewife', 'Harvard'],
+        // L
+        L: [
+            ["Charles/MGH", "Park Street", "Government Center"],
         ],
     },
 
     paris: {
-        // placeholder: Line 4, north to south
-        I: [
-            ['Porte de Clignancourt', 'Châtelet', 'Montparnasse Bienvenue'],
+        // O
+        O: [
+            ["Jussieu", "Gare d'Austerlitz", "Saint-Marcel", "Campo-Formio", "Place d'Italie", "Les Gobelins", "Censier - Daubenton", "Place Monge", "Jussieu"],
         ],
     },
 
@@ -57,6 +41,9 @@ export const LETTERS = {
         // placeholder: Toei Mita Line, Sugamo (巣鴨) south to Hibiya (日比谷)
         I: [
             ['巣鴨', '日比谷'],
+        ],
+        F: [
+            ["春日", "飯田橋", "九段下", "神保町", "九段下", "竹橋"],
         ],
     },
 };
