@@ -30,40 +30,66 @@ export const LETTERS = {
         b: [
             ["Haymarket", "Park Street", "Downtown Crossing", "State", "Government Center"],
         ],
-        // C
+        C: [
+            ["Aquarium", "Government Center", "Park Street", "South Station"],
+        ],
         d: [
             ["North Station", "Downtown Crossing", "Park Street", "Government Center", "State"],
         ],
-        // E
-        // F
-        // G
-        // H
-        // I
-        // J
-        // K
+        e: [
+            ["Government Center", "State", "Haymarket", "Government Center", "Park Street", "Downtown Crossing"],
+        ],
+        F: [
+            ["Government Center", "Park Street", "South Station", "Downtown Crossing", "State"],
+        ],
+        g: [
+            ["Downtown Crossing", "State", "Government Center", "Park Street", "Downtown Crossing", "Back Bay"],
+        ],
+        h: [
+            ["Kendall/MIT", "South Station", "Downtown Crossing", "State", "Aquarium"],
+        ],
+        I: [
+            ["Government Center", "Aquarium", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "South Station"],
+        ],
+        J: [
+            ["Fields Corner", "Ashmont", "Central Avenue"],
+        ],
+        K: [
+            ["Charles/MGH", "Downtown Crossing", "North Station", "State", "Aquarium", "State", "Downtown Crossing", "South Station"],
+        ],
         L: [
             ["Charles/MGH", "Park Street", "Government Center"],
         ],
         M: [
             ["Babcock Street", "Kenmore", "Coolidge Corner", "Kenmore", "Brookline Village"],
         ],
-        // N
+        n: [
+            ["Longwood", "Copley", "Museum of Fine Arts"],
+        ],
         O: [
             ["Government Center", "State", "Downtown Crossing", "Park Street", "Government Center"],
         ],
         P: [
             ["South Station", "Park Street", "Government Center", "State", "Downtown Crossing"],
         ],
-        // Q
+        q: [
+            ["State", "Government Center", "Park Street", "Downtown Crossing", "Tufts Medical Center", "Downtown Crossing", "State"],
+        ],
         R: [
             ["Copley", "Government Center", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "Broadway"],
         ],
-        // S
+        S: [
+            ["Government Center", "Park Street", "Broadway"],
+        ],
         T: [
             ["Kenmore", "Copley", "Fenwood Road", "Copley", "Boylston"],
         ],
-        // U
-        // V
+        u: [
+            ["Charles/MGH", "Park Street", "North Station", "State"],
+        ],
+        V: [
+            ["Charles/MGH", "Downtown Crossing", "North Station"],
+        ],
         w: [
             ["Mattapan", "Ashmont", "Savin Hill", "Andrew"],
         ],
@@ -73,7 +99,9 @@ export const LETTERS = {
         y: [
             ["Lechmere", "North Station", "Government Center", "North Station", "Community College"],
         ],
-        // Z
+        Z: [
+            ["Science Park/West End", "Haymarket", "Park Street", "South Station"],
+        ],
     },
 
     paris: {
