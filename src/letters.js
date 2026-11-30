@@ -24,13 +24,16 @@
 
 export const LETTERS = {
     boston: {
-        // A
         A: [
             ['Boylston', 'Park Street', 'Government Center', 'State', 'Downtown Crossing', 'Park Street', 'Downtown Crossing', 'Chinatown']
         ],
-        // B
+        b: [
+            ["Haymarket", "Park Street", "Downtown Crossing", "State", "Government Center"],
+        ],
         // C
-        // D
+        d: [
+            ["North Station", "Downtown Crossing", "Park Street", "Government Center", "State"],
+        ],
         // E
         // F
         // G
@@ -38,28 +41,45 @@ export const LETTERS = {
         // I
         // J
         // K
-        // L
         L: [
             ["Charles/MGH", "Park Street", "Government Center"],
         ],
-        // M
+        M: [
+            ["Babcock Street", "Kenmore", "Coolidge Corner", "Kenmore", "Brookline Village"],
+        ],
         // N
-        // O
-        // P
+        O: [
+            ["Government Center", "State", "Downtown Crossing", "Park Street", "Government Center"],
+        ],
+        P: [
+            ["South Station", "Park Street", "Government Center", "State", "Downtown Crossing"],
+        ],
         // Q
-        // R
+        R: [
+            ["Copley", "Government Center", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "Broadway"],
+        ],
         // S
-        // T
+        T: [
+            ["Kenmore", "Copley", "Fenwood Road", "Copley", "Boylston"],
+        ],
         // U
         // V
-        // W
-        // X
-        // Y
+        w: [
+            ["Mattapan", "Ashmont", "Savin Hill", "Andrew"],
+        ],
+        X: [
+            ["Charles/MGH", "South Station", "Downtown Crossing", "Tufts Medical Center", "Haymarket"],
+        ],
+        y: [
+            ["Lechmere", "North Station", "Government Center", "North Station", "Community College"],
+        ],
         // Z
     },
 
     paris: {
-        // O
+        R: [
+            ["Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
+        ],
         O: [
             ["Jussieu", "Gare d'Austerlitz", "Saint-Marcel", "Campo-Formio", "Place d'Italie", "Les Gobelins", "Censier - Daubenton", "Place Monge", "Jussieu"],
         ],
