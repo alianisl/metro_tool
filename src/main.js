@@ -667,6 +667,7 @@ function letterBounds(strokes) {
 // returns the strokes (lists of segments) so other functions can reuse them
 function drawLetter(letter, options = {}) {
     const { name = 'letter', hidden = false, fit = true } = options;
+    const pass_count = new Map();
 
     const strokes = buildLetter(letter); // throws before anything is drawn if the letter is invalid
     clearLetter();
@@ -674,9 +675,13 @@ function drawLetter(letter, options = {}) {
     const safe_name = String(name).replace(/[^A-Za-z0-9_-]/g, '_');
     strokes.forEach((stroke, s) => {
         stroke.forEach((seg, i) => {
+            const pair = [seg.from, seg.to].sort().join('-');
+            const passes = pass_count.get(pair) ?? 0;
+            pass_count.set(pair, passes + 1);
+
             seg.source_id = `letter_${safe_name}_${s}_${i}`;
             drawRoute(hidden ? [] : [seg.coordinates], seg.source_id, seg.color,
-                { width: LETTER_LINE_WIDTH, before_id: 'stations_layer' });
+                { width: LETTER_LINE_WIDTH*(passes+1), before_id: 'stations_layer' });
             letter_layer_ids.push(seg.source_id);
         });
     });
