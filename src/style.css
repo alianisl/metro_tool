@@ -1,9 +1,141 @@
 body {
     margin: 0;
     padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 #map {
     width: 100vw;
     height: 100vh;
+}
+
+/* letter picker */
+#panel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 240px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    color: #222;
+}
+
+#panel h1 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#city-buttons {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+#letter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+#panel button {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* after #panel button so these win */
+#letter-buttons button {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#panel button:hover {
+    border-color: #888;
+}
+
+#panel button.active {
+    background: #222;
+    border-color: #222;
+    color: #fff;
+}
+
+#panel label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+#panel label + .row {
+    margin-top: 10px;
+}
+
+#panel .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* build mode */
+#panel .build-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e2e2;
+}
+
+#build-panel {
+    margin-top: 10px;
+}
+
+#build-panel .row {
+    margin-bottom: 6px;
+}
+
+#panel .build-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+#build-name {
+    width: 48px;
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#panel .hint {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 12px;
+}
+
+#build-code {
+    box-sizing: border-box;
+    width: 100%;
+    font: 11px/1.4 ui-monospace, Menlo, monospace;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 6px;
+    resize: vertical;
+}
+
+#status {
+    margin: 10px 0 0;
+    min-height: 1em;
+    color: #555;
+}
+
+#status.error {
+    color: #b00020;
 }
