@@ -1,0 +1,65 @@
+// generates api requests to update {route}.json files in {city}_data folder
+export function requestGen(city) {
+    const possibleCities = {
+        'boston': [
+            { id: 'Red', onestop_id: 'r-drt2-redline'},
+            { id: 'Orange', onestop_id: 'r-drt2-orangeline'},
+            { id: 'Blue', onestop_id: 'r-drt3p-blueline'},
+            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline'},
+            { id: 'Green-B', onestop_id: 'r-drt2-b'},
+            { id: 'Green-C', onestop_id: 'r-drt2-c'},
+            { id: 'Green-D', onestop_id: 'r-drt2-d'},
+            { id: 'Green-E', onestop_id: 'r-drt2-e'},
+        ],
+        'paris': [
+            { id: '1', onestop_id: 'r-u09t-1'},
+            { id: '2', onestop_id: 'r-u09w-2'},
+            { id: '3', onestop_id: 'r-u09w-3'},
+            { id: '4', onestop_id: 'r-u09tv-4'},
+            { id: '5', onestop_id: 'r-u09wn-5'},
+            { id: '6', onestop_id: 'r-u09tv-6'},
+            { id: '7', onestop_id: 'r-u09t-7'},
+            { id: '8', onestop_id: 'r-u09t-8'},
+            { id: '9', onestop_id: 'r-u09t-9'},
+            { id: '10', onestop_id: 'r-u09t-10'},
+            { id: '11', onestop_id: 'r-u09w-11'},
+            { id: '12', onestop_id: 'r-u09t-12'},
+            { id: '13', onestop_id: 'r-u09w-13'},
+            { id: '14', onestop_id: 'r-u09t-14'},
+            { id: '3B', onestop_id: 'r-u09wn8-3b'},
+            { id: '7B', onestop_id: 'r-u09wn-7b'},
+        ],
+        'tokyo': [
+            { id: 'toei_1', onestop_id: 'r-xn76-浅草線'},
+            { id: 'toei_2', onestop_id: 'r-xn77-三田線'},
+            { id: 'toei_3', onestop_id: 'r-xn77-新宿線'},
+            { id: 'toei_4', onestop_id: 'r-xn77-大江戸線'},
+            { id: 'tokyometro_1', onestop_id: 'r-xn77h-銀座線'},
+            { id: 'tokyometro_2', onestop_id: 'r-xn77-丸ノ内線'},
+            { id: 'tokyometro_3', onestop_id: 'r-xn77-日比谷線'},
+            { id: 'tokyometro_4', onestop_id: 'r-xn77-東西線'},
+            { id: 'tokyometro_5', onestop_id: 'r-xn77-千代田線'},
+            { id: 'tokyometro_6', onestop_id: 'r-xn77-有楽町線'},
+            { id: 'tokyometro_7', onestop_id: 'r-xn77-半蔵門線'},
+            { id: 'tokyometro_8', onestop_id: 'r-xn77-南北線'},
+            { id: 'tokyometro_9', onestop_id: 'r-xn77-副都心線'},
+        ],
+    }
+
+    if (!(city in possibleCities)) {
+        console.log(`No current info on ${city} routes`);
+    } else {
+        console.log(`$env:KEY = "iwa_live_tlv2api_e2f6ec1a4133509c799a0f8db3276024c97b260457e988bc3SaWwe"`);
+        
+        for (const route of possibleCities[city]) { 
+            const route_id = route.id.toLowerCase();
+            const address = `public/${city}_data/${route_id}.json`;
+            const relative_day = `TUESDAY`;
+
+            console.log(`curl.exe -H "apikey: $env:KEY" -o ${address} "https://transit.land/api/v2/rest/routes/${route.onestop_id}/patterns?relative_date=${relative_day}&use_service_window=true&include_timetable=true&include_shapes=true&include_stops=true&encoding=array"; python -m json.tool ${address} ${address}`);
+        }
+    }
+}
+
+// paste in terminal: 
+// node -e "console.log(require('./src/api_requests').requestGen('city'))" 

@@ -105,21 +105,69 @@ export const LETTERS = {
     },
 
     paris: {
-        R: [
-            ["Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
-        ],
+        // A
+        // B
+        // C
+        // D
+        // E
+        // F
+        // G
+        // H
+        // I
+        // J
+        // K
+        // L
+        // M
+        // N
         O: [
             ["Jussieu", "Gare d'Austerlitz", "Saint-Marcel", "Campo-Formio", "Place d'Italie", "Les Gobelins", "Censier - Daubenton", "Place Monge", "Jussieu"],
         ],
+        // P
+        // Q
+        R: [
+            ["Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
+        ],
+        // S
+        // T
+        // U
+        // V
+        // W
+        // X
+        // Y
+        // Z
     },
 
     tokyo: {
         // placeholder: Toei Mita Line, Sugamo (巣鴨) south to Hibiya (日比谷)
-        I: [
-            ['巣鴨', '日比谷'],
-        ],
+        // A
+        // B
+        // C
+        // D
+        // E
         F: [
             ["春日", "飯田橋", "九段下", "神保町", "九段下", "竹橋"],
         ],
+        // G
+        // H
+        I: [
+            ['巣鴨', '日比谷'],
+        ],
+        // J
+        // K
+        // L
+        // M
+        // N
+        // O
+        // P
+        // Q
+        // R
+        // S
+        // T
+        // U
+        // V
+        // W
+        // X
+        // Y
+        // Z
     },
 };

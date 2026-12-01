@@ -3,6 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { LETTERS } from './letters.js';
 import { recordCanvas, downloadLetterSVG } from './export.js';
+import { averageTravelTime, formatTravelTime } from './travel_time_helper.js';
 
 // ---------------------------------------------------------------------------
 // Cities. Switch with the buttons in the panel, or by adding ?city=paris
@@ -99,7 +100,7 @@ map.addControl(new maplibregl.NavigationControl());
 
 const routes = city.routes;
 
-const route_segments = new Map(); // {from, {to, [{line_id, coordinates},...]}}
+const route_segments = new Map(); // {from, {to, [{line_id, coordinates, avg_duration},...]}}
 // ^ segments include coordinates for stations at start and end
 
 const stations = new Map(); // {station name, {name, coordinates, lines: Set of line ids}}
@@ -149,7 +150,6 @@ function drawRoute(route_coordinates, route_name, route_color, options = {}) {
     }, before_id);
 }
 
-// TODO alter code
 function drawStations(stations) {
     map.addSource('stations', {
         type: 'geojson',
@@ -169,7 +169,7 @@ function drawStations(stations) {
         source: 'stations',
         paint: {
             'circle-radius': ['case', ['>', ['get', 'line_count'], 1], 5, 2],
-            'circle-color': '#FFFFFF00',
+            'circle-color': '#FFFFFF',
             'circle-stroke-color': '#FFFFFF',
             'circle-stroke-width': 1,
         }
@@ -398,7 +398,7 @@ async function initializeMap() {
         route.color = found_route ? found_route.route_color : 'FFFFFF';
     }
 
-    // load all routes and cut them into station-to-station pieces
+    // load all routes and segment them into station-to-station pieces
     for (const route of routes)  {
         const lowercase_id = route.id.toLowerCase();
 
@@ -436,17 +436,20 @@ async function initializeMap() {
                 // copy (a wandering track in the data is always longer than the real one)
                 const existing = entries.find(ent => ent.line_id === route.id);
                 if (!existing) {
-                    entries.push({ line_id: route.id, coordinates: seg.coordinates });
+                    entries.push({ line_id: route.id, coordinates: seg.coordinates, avg_duration: 0});
                 } else if (trackKm(seg.coordinates) < trackKm(existing.coordinates)) {
                     existing.coordinates = seg.coordinates;
                 }
             }
 
-            for (const stop of patt.stops) {
+            const timetable = patt.timetable;
+
+            for (let i = 0; i < patt.stops.length - 1; i++) {
+                const stop = patt.stops[i]
                 route.stops.add(stop);
+
                 const name = canonicalName(stop.stop_name);
 
-                // TODO alter code
                 if (!stations.has(name)) {
                     stations.set(name, {
                         name: name,
@@ -456,6 +459,31 @@ async function initializeMap() {
                 }
 
                 stations.get(name).lines.add(route.id);
+
+                // // Start // // Find travel duration between current stop and next stop
+                // assumes timetable index for arrival and departure corresponds with index for stops 
+
+                // if last station in list, move on
+                if (i === (patt.stops.length - 1)) {
+                    continue;
+                }
+
+                const next_name = canonicalName(patt.stops[i + 1].stop_name);
+                const duration = timetable ? averageTravelTime(timetable, i, i + 1) : null;
+                const entries = route_segments.get(name)?.get(next_name);
+
+                if (!entries) {
+                    continue;
+                }
+
+                const entry = entries.find(ent => ent.line_id === route.id);
+
+                if (entry && (duration !== null)) {
+                    entry.avg_duration = duration;
+                }
+
+                // // End // // Find travel duration between current stop and next stop
+
             }
         }
     }
@@ -481,6 +509,7 @@ async function initializeMap() {
 
     drawStations(stations);
 }
+
 
 // ---------------------------------------------------------------------------
 // Letters: station list -> segments -> drawn on the map
@@ -576,7 +605,7 @@ function fillInStations(from, to, current_line) {
 }
 
 // one stroke = list of station names -> list of segments
-// segment: {from, to, line_id, coordinates, color}
+// segment: {from, to, line_id, coordinates, color, distance_km}
 function buildStroke(station_list) {
     const segments = [];
     let current_line = null; // prefer staying on the same train
@@ -612,7 +641,8 @@ function buildStroke(station_list) {
                 to: path[k + 1],
                 line_id: entry.line_id,
                 coordinates,
-                color: lineColor(entry.line_id)
+                color: lineColor(entry.line_id),
+                distance_km: trackKm(coordinates)
             });
         }
     }
@@ -689,6 +719,30 @@ function drawLetter(letter, options = {}) {
     if (fit) map.fitBounds(letterBounds(strokes), { padding: FIT_PADDING, duration: 600 });
 
     return strokes;
+}
+
+
+// ---------------------------------------------------------------------------
+// Letters: calculate additional information
+// ---------------------------------------------------------------------------
+
+// calculate travel time (sec) for letter strokes (using list of stations)
+function travelDurationCalcSec(station_list) {
+    const segments = buildStroke(station_list);
+
+    return segments.reduce(
+        (total, segment) => total +
+            (route_segments.get(segment.from).get(segment.to).find(
+                entry => entry.line_id === segment.line_id)?.avg_duration ?? 0),
+        0
+    );
+}
+
+// calculate total distance traveled (km) for letter strokes (using list of stations)
+function travelDistanceKm(station_list) {
+    const segments = buildStroke(station_list);
+
+    return segments.reduce((total, segment) => total + segment.distance_km, 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -820,6 +874,7 @@ let current_letter = null;
 
 function setStatus(text, is_error = false) {
     const status = document.getElementById('status');
+    status.style.whiteSpace = 'pre-line';
     status.textContent = text;
     status.classList.toggle('error', is_error);
 }
@@ -847,7 +902,19 @@ async function showLetter(key) {
         updateNetworkColor();
         setStatus(`Drawing ${key}...`);
         const finished = await animateLetter(letters[key], { name: key });
-        if (finished) setStatus(`${key}: done`);
+        if (finished) {
+            setStatus(`${key}: done`);
+
+            // additional information
+            const strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
+            // calculate total travel time (across all strokes)
+            const totalSeconds = strokes.reduce((total, stroke) => total + travelDurationCalcSec(stroke), 0);
+            // calculate total travel distance (across all strokes)
+            const totalDistance = strokes.reduce((total, stroke) => total + travelDistanceKm(stroke), 0);
+            const roundedDistance = Math.round(totalDistance * (10 ** 1)) / (10 ** 1);
+
+            setStatus(`${key}: done \nTravel Time: ${formatTravelTime(totalSeconds)} \nTravel Distance: ${roundedDistance} km`);
+        }
     } catch (err) {
         console.error(err);
         setStatus(err.message, true);
