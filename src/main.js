@@ -872,11 +872,32 @@ async function animateLetter(letter, options = {}) {
 const letters = LETTERS[city_key] ?? {};
 let current_letter = null;
 
+// additional information displayed for current letter
+function setTravel(active = false) {
+    const status = document.getElementById('travel-info');
+    status.style.whiteSpace = 'pre-line';
+            
+    if (active) {
+        const strokes = build.strokes;
+        // calculate total travel time (across all strokes)
+        const totalSeconds = strokes.reduce((total, stroke) => total + travelDurationCalcSec(stroke), 0);
+        // calculate total travel distance (across all strokes)
+        const totalDistance = strokes.reduce((total, stroke) => total + travelDistanceKm(stroke), 0);
+        const roundedDistance = Math.round(totalDistance * (10 ** 1)) / (10 ** 1);
+
+        status.textContent = `Travel Time: ${formatTravelTime(totalSeconds)} \nTravel Distance: ${roundedDistance} km`;
+    } else {
+        status.textContent = '';
+    }
+}
+
 function setStatus(text, is_error = false) {
     const status = document.getElementById('status');
     status.style.whiteSpace = 'pre-line';
     status.textContent = text;
     status.classList.toggle('error', is_error);
+
+    setTravel(false);
 }
 
 function updateNetworkColor() {
@@ -904,16 +925,9 @@ async function showLetter(key) {
         const finished = await animateLetter(letters[key], { name: key });
         if (finished) {
             setStatus(`${key}: done`);
-
-            // additional information
-            const strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
-            // calculate total travel time (across all strokes)
-            const totalSeconds = strokes.reduce((total, stroke) => total + travelDurationCalcSec(stroke), 0);
-            // calculate total travel distance (across all strokes)
-            const totalDistance = strokes.reduce((total, stroke) => total + travelDistanceKm(stroke), 0);
-            const roundedDistance = Math.round(totalDistance * (10 ** 1)) / (10 ** 1);
-
-            setStatus(`${key}: done \nTravel Time: ${formatTravelTime(totalSeconds)} \nTravel Distance: ${roundedDistance} km`);
+            
+            build.strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
+            setTravel(true);
         }
     } catch (err) {
         console.error(err);
@@ -1086,7 +1100,8 @@ function refreshBuild() {
 
     if (!build.active) return;
     if (current) {
-        setStatus(`Stroke ${build.strokes.length}: at ${current}. Click a highlighted station, or "New stroke".`);
+        setStatus(`Stroke ${build.strokes.length}: at ${current}. \nClick a highlighted station, or "New stroke".`);
+        setTravel(true);
     } else {
         setStatus(build.strokes.length === 0
             ? 'Click a station to start the first stroke.'
@@ -1238,7 +1253,7 @@ function setUpBuildMode() {
             await navigator.clipboard.writeText(code);
         } catch {
             document.getElementById('build-code').select(); // fallback: select it so Cmd+C works
-            return setStatus('Press Cmd + C to copy the selected text.');
+            return setStatus('Press Cmd/Ctrl + C to copy the selected text.');
         }
         setStatus(`Copied! Paste it inside the ${city_key} section of src/letters.js.`);
     });
