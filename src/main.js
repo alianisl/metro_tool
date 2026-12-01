@@ -32,7 +32,7 @@ const CITIES = {
         name: 'Paris',
         // RATP // onestop_id: 'o-u09-ratp'
         folder: 'paris_data',
-        center: [2.236962, 48.891964],
+        center: [2.3482429871100323, 48.85693592038867],
         zoom: 10,
         routes: [
             { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set()},
@@ -58,7 +58,7 @@ const CITIES = {
         // Toei // onestop_id: 'o-xn77-東京都交通局'
         // Tokyo Metro // onestop_id: 'o-xn77-東京メトロ'
         folder: 'tokyo_data',
-        center: [139.739993, 35.638715],
+        center: [139.75767, 35.69044],
         zoom: 10,
         routes: [
             { id: 'toei_1', onestop_id: 'r-xn76-浅草線', color: '', stops: new Set()},

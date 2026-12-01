@@ -56,7 +56,8 @@ export function requestGen(city) {
             const address = `public/${city}_data/${route_id}.json`;
             const relative_day = `TUESDAY`;
 
-            console.log(`curl.exe -H "apikey: $env:KEY" -o ${address} "https://transit.land/api/v2/rest/routes/${route.onestop_id}/patterns?relative_date=${relative_day}&use_service_window=true&include_timetable=true&include_shapes=true&include_stops=true&encoding=array"; python -m json.tool ${address} ${address}`);
+            console.log(`curl.exe -H "apikey: $env:KEY" -o ${address} "https://transit.land/api/v2/rest/routes/${route.onestop_id}/patterns?relative_date=${relative_day}&use_service_window=true&include_timetable=true&include_shapes=true&include_stops=true&encoding=array"; python src/format_json.py ${address} temp.json; if ($LASTEXITCODE -eq 0) { Move-Item temp.json ${address} -Force }`);
+        
         }
     }
 }

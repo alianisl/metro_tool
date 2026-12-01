@@ -125,7 +125,7 @@ export const LETTERS = {
         // P
         // Q
         R: [
-            ["Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
+            ["Montparnasse Bienvenue", "Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
         ],
         // S
         // T
@@ -145,7 +145,7 @@ export const LETTERS = {
         // D
         // E
         F: [
-            ["春日", "飯田橋", "九段下", "神保町", "九段下", "竹橋"],
+            ["大手町", "神保町", "春日", "本郷三丁目", "上野御徒町", "春日", "神保町", "小川町"],
         ],
         // G
         // H
