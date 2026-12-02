@@ -14,7 +14,7 @@ body {
     position: absolute;
     top: 12px;
     left: 12px;
-    width: 240px;
+    width: 260px;
     padding: 12px 14px;
     background: rgba(255, 255, 255, 0.94);
     border-radius: 8px;
@@ -25,8 +25,12 @@ body {
 
 #panel h1 {
     margin: 0 0 10px;
-    font-size: 14px;
+    font-size: 24px;
     font-weight: 600;
+}
+
+#panel .row[hidden] {
+    display: none;
 }
 
 #city-buttons {
@@ -40,6 +44,13 @@ body {
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 10px;
+
+    max-height: 194px;   /* 5 rows + 4 gaps*/
+    overflow-y: auto;
+    padding-right: 4px;  /* keep scrollbar off buttons */
+
+    scrollbar-width: thin;
+    scrollbar-color: #aaa #eee;
 }
 
 #panel button {
@@ -63,6 +74,12 @@ body {
     border-color: #888;
 }
 
+#panel button:active {
+    background: #222;
+    border-color: #222;
+    color: #fff;
+}
+
 #panel button.active {
     background: #222;
     border-color: #222;
@@ -74,8 +91,10 @@ body {
     margin-bottom: 6px;
 }
 
-#panel label + .row {
-    margin-top: 10px;
+#panel button[hidden] ,
+#panel label[hidden],
+#letter-buttons button[hidden] {
+    display: none;
 }
 
 #panel .row {
@@ -84,11 +103,21 @@ body {
     gap: 6px;
 }
 
+#panel label + .row {
+    margin-top: 10px;
+}
+
+#view-actions,
+#build-actions {
+    margin-top: 10px;
+}
+
 /* build mode */
 #panel .build-row {
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid #e2e2e2;
+    margin-bottom: 10px;
 }
 
 #build-panel {
@@ -120,7 +149,7 @@ body {
     font-size: 12px;
 }
 
-#build-code {
+/* #build-code {
     box-sizing: border-box;
     width: 100%;
     font: 11px/1.4 ui-monospace, Menlo, monospace;
@@ -128,6 +157,59 @@ body {
     border-radius: 6px;
     padding: 6px;
     resize: vertical;
+} */
+
+#build-code {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* grows with the panel up to 200px, then scrolls */
+#build-stations {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.95);
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #eee;
+}
+
+#build-stations li {
+    padding: 2px 0;
+    font-size: 13px;
+    /* thin outline for readabiliy */
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+#build-stations li.latest {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#rules-panel {
+    margin-top: 10px;
+}
+
+#rules-panel ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+#rules-panel li {
+    margin-bottom: 4px;
+}
+
+#panel #rules-toggle.active,
+#panel #build-toggle.active {
+    background: #222;
+    border-color: #222;
+    color: #fff;
 }
 
 #status {
@@ -144,43 +226,55 @@ body {
     position: fixed;
     bottom: 12px;
     right: 12px;
-    /* width: fit-content; */
-    width: 140px;
-    overflow-y: auto;
+    width: fit-content;
     z-index: 1000;
     padding-bottom: 0;
-    background: rgba(255, 255, 255, 0.94);
-    border-radius: 8px;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
-    font-size: 13px;
     color: #222;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
 }
 
 #route-key button {
-    display: block;
+    align-self: flex-end;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border: 1px solid #ccc;
-    border-radius: 6px;
+    border-radius: 50%;
     background: #fff;
-    width: 140px;
-    padding: 4px 8px;
-    align-self: anchor-center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
     cursor: pointer;
     font: inherit;
+    text-align: center;
 }
+
 #route-key button:hover {
     border-color: #888;
 }
 
+#route-key button.active {
+    background: #222;
+    border-color: #888;
+    color: #fff;
+}
+
+#route-key button.active:hover {
+    border-color: #fff;
+}
+
 #city-lines {
-    align-self: center;
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
     gap: 6px;
     padding-bottom: 12px;
-    margin: 12px 14px;
 }
 
 #city-lines[hidden] {
@@ -190,14 +284,67 @@ body {
 .route-key-item {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 6px;
     white-space: nowrap;
 }
 
 .route-key-color {
-    width: 12px;
-    height: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px; 
+    height: 30px;
+    aspect-ratio: 1;
     border-radius: 50%;
     flex-shrink: 0;
+
     border: 0;
+    color: #fff;
+    text-align: center;
+    line-height: 1;
+
+    cursor: default;
 }
+
+.route-key-subtext {
+    font-size: 0.60em;
+    line-height: 1;
+}
+
+/* #toolbar {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: 260px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    color: #222;
+}
+
+#toolbar .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#toolbar .row[hidden] {
+    display: none;
+}
+
+#toolbar button {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+#toolbar button:hover {
+    border-color: #888;
+} */

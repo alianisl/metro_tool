@@ -14,37 +14,82 @@
             <h1>Metro Letters</h1>
             <div id="city-buttons"></div>
             <div id="letter-buttons"></div>
-            <label><input type="checkbox" id="color-network"> Color all lines</label>
-            <label><input type="checkbox" id="plain-map"> Hide streets and place names</label>
-            <div class="row">
+            <label><input type="checkbox" id="plain-map"> Hide street and place names</label>
+            <label id="mine-label" hidden><input type="checkbox" id="only-mine"> Only show my letters</label>
+            <div class="row" id="view-actions">
                 <button id="replay">Replay</button>
-                <button id="record">Record video</button>
                 <button id="save-svg">Save SVG</button>
+                <button id="record">Record</button>
+                <button id="delete-letter">Delete</button>
+            </div>
+            <div class="row" id="build-actions" hidden>
+                <button id="build-play">Play</button>
+                <button id="build-save">Save</button>
+                <button id="build-copy">Copy</button>
+                <button id="build-undo">Undo</button>
+                <button id="build-clear">Clear</button>
             </div>
             <div class="row build-row">
-                <button id="build-toggle">Build a letter</button>
+                <button id="build-toggle">Build Letter</button>
+                <button id="rules-toggle" class="active">Alphabet Rules</button>
+            </div>
+            <div id="rules-panel" class="hint">
+                <ul>
+                    <li>Letterform must be continuous path constrained to the city's metro system</li>
+                    <li>All physical travel constraints apply</li>
+                        <!-- <ul>
+                            <li>Stroke must start and end at a station</li>
+                            <li>Continuous path unless a station</li>
+                            <li>...</li>
+                        </ul> -->
+                    <br>
+                    <li>Select a letter to watch its subway journey</li>
+                    <li>Click "Build Letter" to make your own</li>
+                </ul>
             </div>
             <div id="build-panel" hidden>
-                <label class="build-name">Letter <input id="build-name" value="A" maxlength="3"></label>
-                <p class="hint">Click stations in the order you ride them. Yellow = stations you can reach without changing trains.</p>
-                <div class="row">
+                <p class="hint">Select a station* to form letter path<br>*yellow circles = reachable stations from current location</p>
+                <label class="build-name">Letter<input id="build-name" value="A" maxlength="3"></label>
+                <!-- <textarea id="build-code" readonly rows="5" placeholder="Your letter's stations show up here"></textarea> -->
+                <ol id="build-stations"></ol>
+                <textarea id="build-code" readonly rows="5" tabindex="-1" aria-hidden="true" placeholder="no stations selected"></textarea>
+                <!-- <div class="row">
                     <button id="build-undo">Undo</button>
                     <button id="build-stroke">New stroke</button>
                     <button id="build-clear">Clear</button>
                 </div>
                 <div class="row">
                     <button id="build-play">Play</button>
-                    <button id="build-copy">Copy for letters.js</button>
-                </div>
-                <textarea id="build-code" readonly rows="5" placeholder="Your letter's stations show up here"></textarea>
+                    <button id="build-copy">Copy</button>
+                    <button id="build-save">Save</button>
+                </div> -->
             </div>
-            <p id="status"></p>
             <p id="travel-info"></p>
+            <p id="status"></p>
         </div>
+
+        <!-- <div id="toolbar"> -->
+            <!-- default mode -->
+            <!-- <div class="row" id="view-actions">
+                <button id="replay">Replay</button>
+                <button id="record">Record</button>
+                <button id="save-svg">Save SVG</button>
+                <button id="delete-letter">Delete</button>
+            </div> -->
+
+            <!-- build mode -->
+            <!-- <div class="row" id="build-actions" hidden>
+                <button id="build-undo">Undo</button>
+                <button id="build-clear">Clear</button>
+                <button id="build-play">Play</button>
+                <button id="build-copy">Copy</button>
+                <button id="build-save">Save</button>
+            </div> -->
+        <!-- </div> -->
 
         <div id="route-key">
             <div id="city-lines"></div>
-            <button id="route-key-button">Routes</button>
+            <button id="route-key-button" class="active" aria-expanded="true" aria-label="Hide route key">^</button>
         </div>
 
         <script type="module" src="/src/main.js"></script>

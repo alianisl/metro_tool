@@ -19,21 +19,21 @@ const CITIES = {
         zoom: 10,
         routes: [
             { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set(), 
-                name: 'Red Line', abbreviation: 'RL'},
+                name: '', abbreviation: 'RL'},
             { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set(), 
-                name: 'Mattapan Line', abbreviation: 'M'},
+                name: '', abbreviation: 'M'},
             { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set(),
-                name: 'Orange Line', abbreviation: 'OL'},
+                name: '', abbreviation: 'OL'},
             { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set(),
-                name: 'Blue Line', abbreviation: 'BL'},
+                name: '', abbreviation: 'BL'},
             { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set(),
-                name: 'Green Line (B)', abbreviation: 'GL-B'},
+                name: '', abbreviation: 'GL-B'},
             { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set(),
-                name: 'Green Line (C)', abbreviation: 'GL-C'},
+                name: '', abbreviation: 'GL-C'},
             { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set(),
-                name: 'Green Line (D)', abbreviation: 'GL-D'},
+                name: '', abbreviation: 'GL-D'},
             { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set(),
-                name: 'Green Line (E)', abbreviation: 'GL-E'},
+                name: '', abbreviation: 'GL-E'},
         ]
     },
     paris: {
@@ -44,37 +44,37 @@ const CITIES = {
         zoom: 10,
         routes: [
             { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set(),
-                name: 'Line 1', abbreviation: '1'},
+                name: '', abbreviation: '1'},
             { id: '2', onestop_id: 'r-u09w-2', color: '', stops: new Set(),
-                name: 'Line 2', abbreviation: '2'},
+                name: '', abbreviation: '2'},
             { id: '3', onestop_id: 'r-u09w-3', color: '', stops: new Set(),
-                name: 'Line 3', abbreviation: '3'},
-            { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set(),
-                name: 'Line 3bis', abbreviation: '3-bis'},
+                name: '', abbreviation: '3'},
             { id: '4', onestop_id: 'r-u09tv-4', color: '', stops: new Set(),
-                name: 'Line 4', abbreviation: '4'},
+                name: '', abbreviation: '4'},
             { id: '5', onestop_id: 'r-u09wn-5', color: '', stops: new Set(),
-                name: 'Line 5', abbreviation: '5'},
+                name: '', abbreviation: '5'},
             { id: '6', onestop_id: 'r-u09tv-6', color: '', stops: new Set(),
-                name: 'Line 6', abbreviation: '6'},
+                name: '', abbreviation: '6'},
             { id: '7', onestop_id: 'r-u09t-7', color: '', stops: new Set(),
-                name: 'Line 7', abbreviation: '7'},
+                name: '', abbreviation: '7'},
             { id: '7B', onestop_id: 'r-u09wn-7b', color: '', stops: new Set(),
-                name: 'Line 7bis', abbreviation: '7-bis'},
+                name: '', abbreviation: '7-bis'},
             { id: '8', onestop_id: 'r-u09t-8', color: '', stops: new Set(),
-                name: 'Line 8', abbreviation: '8'},
+                name: '', abbreviation: '8'},
             { id: '9', onestop_id: 'r-u09t-9', color: '', stops: new Set(),
-                name: 'Line 9', abbreviation: '9'},
+                name: '', abbreviation: '9'},
             { id: '10', onestop_id: 'r-u09t-10', color: '', stops: new Set(),
-                name: 'Line 10', abbreviation: '10'},
+                name: '', abbreviation: '10'},
             { id: '11', onestop_id: 'r-u09w-11', color: '', stops: new Set(),
-                name: 'Line 11', abbreviation: '11'},
+                name: '', abbreviation: '11'},
             { id: '12', onestop_id: 'r-u09t-12', color: '', stops: new Set(),
-                name: 'Line 12', abbreviation: '12'},
+                name: '', abbreviation: '12'},
             { id: '13', onestop_id: 'r-u09w-13', color: '', stops: new Set(),
-                name: 'Line 13', abbreviation: '13'},
+                name: '', abbreviation: '13'},
             { id: '14', onestop_id: 'r-u09t-14', color: '', stops: new Set(),
-                name: 'Line 14', abbreviation: '14'},
+                name: '', abbreviation: '14'},
+            { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set(),
+                name: '', abbreviation: '3-bis'},
         ]
     },
     tokyo: {
@@ -113,6 +113,71 @@ const CITIES = {
                 name: 'Fukutoshin Line', abbreviation: 'F'},
         ]
     },
+    nyc: {
+        name: 'NYC',
+        // MTA // operator_onestop_id: 'o-dr5r-nyct'
+        folder: 'nyc_data',
+        center: [-73.97, 40.73],
+        zoom: 10,
+        routes: [
+            { id: 'A', onestop_id: 'r-dr5r-a', color: '', stops: new Set(),
+                name: '', abbreviation: 'A'},
+            { id: 'C', onestop_id: 'r-dr5r-c', color: '', stops: new Set(),
+                name: '', abbreviation: 'C'},
+            { id: 'E', onestop_id: 'r-dr5r-e', color: '', stops: new Set(),
+                name: '', abbreviation: 'E'},
+            { id: 'B', onestop_id: 'r-dr5r-b', color: '', stops: new Set(),
+                name: '', abbreviation: 'B'},
+            { id: 'D', onestop_id: 'r-dr5r-d', color: '', stops: new Set(),
+                name: '', abbreviation: 'D'},
+            { id: 'F', onestop_id: 'r-dr5r-f', color: '', stops: new Set(),
+                name: '', abbreviation: 'F'},
+            { id: 'FX', onestop_id: 'r-dr5r-fx', color: '', stops: new Set(),
+                name: '', abbreviation: 'FX'},
+            { id: 'M', onestop_id: 'r-dr5r-m', color: '', stops: new Set(),
+                name: '', abbreviation: 'M'},
+            { id: 'G', onestop_id: 'r-dr5r-g', color: '', stops: new Set(),
+                name: '', abbreviation: 'G'},
+            { id: 'J', onestop_id: 'r-dr5r-j', color: '', stops: new Set(),
+                name: '', abbreviation: 'J'},
+            { id: 'Z', onestop_id: 'r-dr5r-z', color: '', stops: new Set(),
+                name: '', abbreviation: 'Z'},
+            { id: 'L', onestop_id: 'r-dr5r-l', color: '', stops: new Set(),
+                name: '', abbreviation: 'L'},
+            { id: 'N', onestop_id: 'r-dr5r-n', color: '', stops: new Set(),
+                name: '', abbreviation: 'N'},
+            { id: 'Q', onestop_id: 'r-dr5r-q', color: '', stops: new Set(),
+                name: '', abbreviation: 'Q'},
+            { id: 'R', onestop_id: 'r-dr5r-r', color: '', stops: new Set(),
+                name: '', abbreviation: 'R'},
+            { id: 'W', onestop_id: 'r-dr5r-w', color: '', stops: new Set(),
+                name: '', abbreviation: 'W'},
+            { id: 'GS', onestop_id: 'r-dr5ru7-s', color: '', stops: new Set(),
+                name: '', abbreviation: 'GS'},
+            { id: 'FS', onestop_id: 'r-dr5rm-s', color: '', stops: new Set(),
+                name: '', abbreviation: 'FS'},
+            { id: 'H', onestop_id: 'r-dr5wb-s', color: '', stops: new Set(),
+                name: '', abbreviation: 'H'},
+            { id: '1', onestop_id: 'r-dr72-1', color: '', stops: new Set(),
+                name: '', abbreviation: '1'},
+            { id: '2', onestop_id: 'r-dr5r-2', color: '', stops: new Set(),
+                name: '', abbreviation: '2'},
+            { id: '3', onestop_id: 'r-dr5r-3', color: '', stops: new Set(),
+                name: '', abbreviation: '3'},
+            { id: '4', onestop_id: 'r-dr5r-4', color: '', stops: new Set(),
+                name: '', abbreviation: '4'},
+            { id: '5', onestop_id: 'r-dr5r-5', color: '', stops: new Set(),
+                name: '', abbreviation: '5'},
+            { id: '6', onestop_id: 'r-dr72-6', color: '', stops: new Set(),
+                name: '', abbreviation: '6'},
+            { id: '6X', onestop_id: 'r-dr72-6x', color: '', stops: new Set(),
+                name: '', abbreviation: '6X'},
+            { id: '7', onestop_id: 'r-dr5r-7', color: '', stops: new Set(),
+                name: '', abbreviation: '7'},
+            { id: '7X', onestop_id: 'r-dr5r-7x', color: '', stops: new Set(),
+                name: '', abbreviation: '7X'},
+        ]
+    },
 };
 
 const requested_city = new URLSearchParams(window.location.search).get('city');
@@ -147,6 +212,7 @@ const STATIONS = {
     boston: new Map(),
     paris: new Map(),
     tokyo: new Map(),
+    nyc: new Map(),
 };
 
 const routes = city.routes;
@@ -209,7 +275,7 @@ function drawStations(stations) {
             features: [...stations.values()].map(s => ({
                 type: 'Feature',
                 geometry: { type: 'Point', coordinates: s.coordinates },
-                properties: { name: s.name, line_count: s.lines.size }
+                properties: { name: s.name, label: displayName(s.name), line_count: s.lines.size }
             }))
         }
     });
@@ -233,8 +299,8 @@ function drawStations(stations) {
         source: 'stations',
         minzoom: 12,
         layout: {
-            'text-field': ['get', 'name'],
-            'text-font': ['Noto Sans Regular'],
+            'text-field': ['get', 'label'],
+            'text-font': ['Helvetica Regular'],
             'text-size': 12,
             'text-offset': [0, 1.2],
             'text-anchor': 'top'
@@ -438,6 +504,8 @@ function bendToFit(coordinates, start, end) {
 
 
 async function initializeMap() {
+    await loadStationNames();
+
     const all_routes = await loadRoute(city.folder, 'routes.json');
 
     // save hex color per line/route
@@ -447,6 +515,10 @@ async function initializeMap() {
         );
 
         route.color = found_route ? found_route.route_color : 'FFFFFF';
+        
+        if (route.name === '') {
+            route.name = found_route ? found_route.route_long_name : '';
+        }
     }
 
     // load all routes and segment them into station-to-station pieces
@@ -579,6 +651,19 @@ function lineColor(line_id) {
     return route ? route.color : 'FFFFFF';
 }
 
+const english_names = new Map();
+async function loadStationNames() {
+    try {
+        const data = await loadRoute(city.folder, 'station_names_en.json');
+        for (const [original, english] of Object.entries(data)) {
+            if (english) english_names.set(looseName(original), english);
+        }
+    } catch {
+        // no file necessary
+    }
+}
+const displayName = name => english_names.get(looseName(name)) ?? name;
+
 // for "did you mean": ignore case, accents, and kanji/kana variants the data spells differently
 // (e.g. the Tokyo data writes 麴町, most keyboards type 麹町)
 function looseName(name) {
@@ -705,7 +790,7 @@ function buildStroke(station_list) {
 // returns a list of strokes, each a list of segments
 function buildLetter(letter) {
     // const strokes = typeof letter[0] === 'string' ? [letter] : letter;
-    const strokes = letter.strokes;
+    const strokes = Array.isArray(letter) ? letter : letter.strokes;
 
     return strokes.map((stroke, s) => {
         if (stroke.length < 2) {
@@ -713,6 +798,44 @@ function buildLetter(letter) {
         }
         return buildStroke(stroke);
     });
+}
+
+// layer routes must always be beneath of
+function routeCeiling() {
+    return (letter_layer_ids.length > 0) ? `${letter_layer_ids[0]}_layer` : 'stations_layer';
+}
+
+// show only one route in color, everything else muted
+function highlightRoute(route_id) {
+    for (const route of routes) {
+        const layer_id = `${route.id.toLowerCase()}_layer`;
+
+        if (!map.getLayer(layer_id)) {
+            continue;
+        }
+
+        const color = route.id === route_id ? route.color : MUTED_LINE_COLOR;
+        map.setPaintProperty(layer_id, 'line-color', `#${color}`);
+    }
+
+    const hovered = `${route_id.toLowerCase()}_layer`;
+    if (map.getLayer(hovered)) {
+        map.moveLayer(hovered, routeCeiling());
+    }
+}
+
+function resetRouteHover() {
+    const ceiling = routeCeiling();
+
+    for (const route of routes) {
+        const layer_id = `${route.id.toLowerCase()}_layer`;
+
+        if (map.getLayer(layer_id)) {
+            map.moveLayer(layer_id, ceiling); // in `routes` order
+        }
+    }
+
+    updateNetworkColor();
 }
 
 function setNetworkMuted(muted) {
@@ -925,8 +1048,35 @@ async function animateLetter(letter, options = {}) {
 // Letter picker panel (index.html #panel)
 // ---------------------------------------------------------------------------
 
-const letters = LETTERS[city_key] ?? {};
+const SAVED_KEY = 'savedLetters';
+
+// saved letters live in localStorage as { city_key: { name: {bearing, strokes} } }
+function readSaved() {
+    try {
+        return JSON.parse(localStorage.getItem(SAVED_KEY)) ?? {};
+    } catch {
+        return {};
+    }
+}
+
+function writeSaved(all) {
+    try {
+        localStorage.setItem(SAVED_KEY, JSON.stringify(all));
+    } catch (err) {
+        console.warn('Could not save letters', err);
+    }
+}
+
+const letters = { ...(LETTERS[city_key] ?? {}) };
 let current_letter = null;
+
+const saved_letters = {};
+for (const [id, letter] of Object.entries(readSaved()[city_key] ?? {})) {
+    saved_letters[`saved:${id}`] = { ...letter, label: letter.label ?? id };
+}
+Object.assign(letters, saved_letters);
+
+const labelOf = key => letters[key]?.label ?? key; // name displayed on buttons and files
 
 // additional information displayed for current letter
 function setTravel(active = false) {
@@ -957,9 +1107,10 @@ function setStatus(text, is_error = false) {
 }
 
 function updateNetworkColor() {
-    const show_color = document.getElementById('color-network').checked;
+    // const show_color = document.getElementById('color-network').checked;
     const letter_on_screen = current_letter !== null || build.active;
-    setNetworkMuted(letter_on_screen && !show_color);
+    // setNetworkMuted(letter_on_screen && !show_color);
+    setNetworkMuted(letter_on_screen);
 }
 
 async function showLetter(key) {
@@ -977,10 +1128,11 @@ async function showLetter(key) {
 
     try {
         updateNetworkColor();
-        setStatus(`Drawing ${key}...`);
+        setStatus(`Drawing ${labelOf(key)}...`);
         const finished = await animateLetter(letters[key], { name: key, bearing: letters[key].bearing ?? 0 });
         if (finished) {
-            setStatus(`${key}: done`);
+            // setStatus(`${key}: done`);
+            setStatus(``);
             
             // build.strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
             build.strokes = letters[key].strokes;
@@ -992,6 +1144,91 @@ async function showLetter(key) {
     }
 }
 
+/// Start /// Save letter logic
+const letter_buttons = new Map();
+
+function addLetterButton(key) {
+    const button = document.createElement('button');
+
+    button.textContent = labelOf(key);
+    button.dataset.letter = key;
+
+    if (Object.hasOwn(saved_letters, key)) {
+        button.dataset.saved = 'true';
+        button.title = 'Own saved letter';
+    }
+
+    button.addEventListener('click', () => {
+        if (build.active) {
+            return loadLetterIntoBuild(key);
+        }
+
+        showLetter(current_letter === key ? null : key);
+    });
+
+    document.getElementById('letter-buttons').appendChild(button);
+    letter_buttons.set(key, button);
+}
+
+// toogle to hide non user created letters
+function applyLetterFilter() {
+    const only_mine = document.getElementById('only-mine').checked;
+
+    for (const button of letter_buttons.values()) {
+        button.hidden = only_mine && (button.dataset.saved !== 'true');
+    }
+}
+
+// toggle only visible in cities with >= 1 saved user letter
+function updateMineToggle() {
+    const has_saved = Object.keys(saved_letters).length > 0;
+
+    document.getElementById('mine-label').hidden = !has_saved;
+    document.getElementById('delete-letter').hidden = !has_saved;
+
+    if (!has_saved) {
+        document.getElementById('only-mine').checked = false;
+    }
+    applyLetterFilter();
+}
+
+function saveLetter(label, letter) {
+    // saving a name you already saved replaces that saved letter
+    let key = Object.keys(saved_letters).find(k => saved_letters[k].label === label);
+    const is_new = !key;
+
+    if (is_new) {
+        key = `saved:${Date.now().toString(36)}`;
+    }
+
+    const entry = { ...letter, label };
+    letters[key] = entry;
+    saved_letters[key] = entry;
+
+    const all = readSaved();
+    all[city_key] = Object.fromEntries(
+        Object.entries(saved_letters).map(([k, l]) => [k.slice('saved:'.length), l])
+    );
+    writeSaved(all);
+
+    if (is_new) {
+        addLetterButton(key);
+    }
+    updateMineToggle();
+}
+
+function persistSaved() {
+    const all = readSaved();
+
+    all[city_key] = Object.fromEntries(
+        Object.entries(saved_letters).map(([k, l]) => [k.slice('saved:'.length), l])
+    );
+
+    writeSaved(all);
+}
+/// End /// Save letter logic
+
+
 function buildPanel() {
     // city switcher: reloads the page with ?city=...
     const city_container = document.getElementById('city-buttons');
@@ -1000,7 +1237,10 @@ function buildPanel() {
         button.textContent = info.name;
         button.classList.toggle('active', key === city_key);
         button.addEventListener('click', () => {
-            if (key !== city_key) window.location.search = `?city=${key}`;
+            if (key !== city_key) {
+                sessionStorage.setItem('buildActive', String(build.active));
+                window.location.search = `?city=${key}`;
+            }
         });
         city_container.appendChild(button);
     }
@@ -1009,21 +1249,24 @@ function buildPanel() {
         setStatus(`No ${city.name} letters yet. Add them in src/letters.js.`);
     }
 
-    const container = document.getElementById('letter-buttons');
+    // const container = document.getElementById('letter-buttons');
+    // for (const key of Object.keys(letters)) {
+    //     const button = document.createElement('button');
+    //     button.textContent = key;
+    //     button.dataset.letter = key;
+    //     // clicking the letter that's showing turns it off (toggle)
+    //     button.addEventListener('click', () => {
+    //         if (build.active) return loadLetterIntoBuild(key);
+    //         showLetter(current_letter === key ? null : key);
+    //     });
+    //     container.appendChild(button);
+    // }
 
     for (const key of Object.keys(letters)) {
-        const button = document.createElement('button');
-        button.textContent = key;
-        button.dataset.letter = key;
-        // clicking the letter that's showing turns it off (toggle)
-        button.addEventListener('click', () => {
-            if (build.active) setBuildMode(false);
-            showLetter(current_letter === key ? null : key);
-        });
-        container.appendChild(button);
+        addLetterButton(key);
     }
 
-    document.getElementById('color-network').addEventListener('change', updateNetworkColor);
+    // document.getElementById('color-network').addEventListener('change', updateNetworkColor);
     document.getElementById('plain-map').addEventListener('change', event => setPlainMap(event.target.checked));
 
     document.getElementById('replay').addEventListener('click', () => {
@@ -1033,7 +1276,7 @@ function buildPanel() {
     document.getElementById('record').addEventListener('click', async () => {
         if (current_letter === null) return setStatus('Pick a letter first.', true);
         const key = current_letter;
-        setStatus(`Recording ${key}... keep this tab visible`);
+        setStatus(`Recording ${labelOf(key)}... keep this tab visible`);
         try {
             // frame the letter before recording starts, so the video opens on it
             clearLetter();
@@ -1055,25 +1298,101 @@ function buildPanel() {
 
     document.getElementById('save-svg').addEventListener('click', () => {
         if (current_letter === null) return setStatus('Pick a letter first.', true);
-        downloadLetterSVG(buildLetter(letters[current_letter]), `letter_${current_letter}.svg`);
-        setStatus(`Saved letter_${current_letter}.svg`);
+        downloadLetterSVG(buildLetter(letters[current_letter]), `letter_${labelOf(current_letter)}.svg`);
+        setStatus(`Saved letter_${labelOf(current_letter)}.svg`);
+    });
+
+    document.getElementById('delete-letter').addEventListener('click', () => {
+        if (current_letter === null) {
+            return setStatus('Pick one of your letters first.', true);
+        }
+
+        const key = current_letter;
+
+        // letters.js = official alphabet // never deletable
+        if (!Object.hasOwn(saved_letters, key)) {
+            return setStatus("Official Metro Alphabet is not deletable", true);
+        }
+
+        const label = labelOf(key);
+        showLetter(null); // turn off + clear map
+
+        delete letters[key];
+        delete saved_letters[key];
+        persistSaved();
+
+        letter_buttons.get(key)?.remove();
+        letter_buttons.delete(key);
+        updateMineToggle(); // hide toggle if it was last saved letter
+
+        setStatus(`Deleted "${label}".`);
+    });
+
+    document.getElementById('only-mine').addEventListener('change', () => {
+        applyLetterFilter();
+
+        // letter on screen that just got filtered out = turned off
+        const hidden_now = (current_letter !== null) && (letter_buttons.get(current_letter)?.hidden);
+        if (hidden_now) {
+            showLetter(null);
+        }
+    });
+    updateMineToggle();
+
+    document.getElementById('rules-toggle').addEventListener('click', () => {
+        setBuildMode(!build.active);
     });
 }
 
 // creates key/list of all routes and their colors
 function buildRouteKey() {
     const route_container = document.getElementById('city-lines');
-    
+    const route_groups = new Map();
+    const color_order = [];
+
     for (const route of routes) {
+        if (route_groups.has(route.color)) {
+            route_groups.get(route.color).push(route);
+        } else {
+            route_groups.set(route.color,[route]);
+        }
+
+        if (!color_order.includes(route.color)) {
+            color_order.push(route.color);
+        }
+    }
+
+    for (const color of color_order) {
+        const grouped_routes = route_groups.get(color);
+
         const item = document.createElement('div');
         item.className = 'route-key-item';
-        const circle = document.createElement('span');
-        circle.className = 'route-key-color';
-        const name = document.createElement('span');
 
-        name.textContent = route.name;
-        circle.style.backgroundColor = `#${route.color}`;
-        item.append(circle, name);
+        for (const route of grouped_routes) {
+            const circle = document.createElement('span');
+
+            circle.className = 'route-key-color';
+            circle.style.backgroundColor = `#${route.color}`;
+
+            if (route.abbreviation.includes('-')) {
+                const [left, right] = route.abbreviation.split('-');
+                const main_text = document.createElement('span');
+                main_text.textContent = left;
+
+                const sub_text = document.createElement('span');
+                sub_text.className = 'route-key-subtext';
+                sub_text.textContent = right;
+
+                circle.append(main_text, sub_text);
+            } else {
+                circle.textContent = route.abbreviation;
+            }
+            circle.title = route.name;
+            circle.addEventListener('mouseenter', () => highlightRoute(route.id));
+            circle.addEventListener('mouseleave', resetRouteHover);
+
+            item.append(circle);
+        }
         route_container.appendChild(item);
     }
 
@@ -1083,6 +1402,8 @@ function buildRouteKey() {
         const is_hidden = route_container.hidden;
 
         route_container.hidden = !is_hidden;
+        button.classList.toggle('active', is_hidden);
+
         button.setAttribute('aria-expanded', String(is_hidden));
         button.setAttribute(
             'aria-label',
@@ -1121,7 +1442,7 @@ function setPlainMap(plain) {
 const build = {
     active: false,
     strokes: [],        // stations clicked, one list per stroke: [['Harvard', 'Davis'], ...]
-    new_stroke: true    // true = the next click starts a new stroke
+    // new_stroke: true    // true = the next click starts a new stroke
 };
 
 const BUILD_HIGHLIGHT = '#ffd400'; // reachable stations + current station
@@ -1163,6 +1484,39 @@ function buildCode() {
     return `${name}: {\n    bearing: ${letter_bearing}, \n    strokes: [\n${lines.join('\n')}             ]\n   },`;
 }
 
+// show the stations in current stroke
+function renderBuildList() {
+    const list = document.getElementById('build-stations');
+    list.replaceChildren();
+
+    const stroke = build.strokes[0] ?? [];
+    if (stroke.length === 0) return;
+
+    const segments = stroke.length >= 2 ? buildStroke(stroke) : [];
+    let seg_ix = 0;
+    let color = segments[0]?.color ?? lineColor([...stations.get(stroke[0]).lines][0]);
+
+    stroke.forEach((name, i) => {
+        if (i > 0) {
+            // the segment that arrives at this station 
+            // filled-in stations in between are skipped
+            while (seg_ix < segments.length && segments[seg_ix].to !== name) seg_ix++;
+            if (seg_ix < segments.length) {
+                color = segments[seg_ix].color;
+                seg_ix++;
+            }
+        }
+
+        const item = document.createElement('li');
+        item.textContent = `\t${displayName(name)}`;
+        item.style.color = `#${color}`;
+        item.classList.toggle('latest', i === stroke.length - 1);
+        list.appendChild(item);
+    });
+
+    list.scrollTop = list.scrollHeight; // keep the newest station added in view
+}
+
 function refreshBuild() {
     // preview of the strokes so far
     const strokes = buildStrokesToDraw();
@@ -1174,7 +1528,7 @@ function refreshBuild() {
     // highlight the current station and where you can go from it
     const last_stroke = build.strokes.at(-1);
     const current = !build.new_stroke && last_stroke ? last_stroke.at(-1) : null;
-    const reachable = current ? [...reachableStations(current)] : [];
+    const reachable = current ? [...reachableStations(current)] : (build.active ? [...stations.keys()] : []);
     map.setFilter('build_reachable', ['in', ['get', 'name'], ['literal', build.active ? reachable : []]]);
     map.setFilter('build_current', ['==', ['get', 'name'], build.active && current ? current : '']);
 
@@ -1186,36 +1540,75 @@ function refreshBuild() {
     map.setPaintProperty('stations_layer', 'circle-stroke-opacity', focus ? ['case', in_focus, 1, 0.3] : 1);
 
     document.getElementById('build-code').value = strokes.length > 0 ? buildCode() : '';
+    renderBuildList();
 
     if (!build.active) return;
     if (current) {
-        setStatus(`Stroke ${build.strokes.length}: at ${current}. \nClick a highlighted station, or "New stroke".`);
+        setStatus('');
         setTravel(true);
     } else {
-        setStatus(build.strokes.length === 0
-            ? 'Click a station to start the first stroke.'
-            : `Click a station to start stroke ${build.strokes.length + 1}.`);
+        setStatus('');
     }
 }
 
 function onBuildClick(name) {
-    if (build.new_stroke || build.strokes.length === 0) {
-        build.strokes.push([name]);
-        build.new_stroke = false;
-        return refreshBuild();
+    // simplified logic from multiple stroke default to just 1 stroke
+    if (build.strokes.length === 0) {
+        build.strokes.push([]);
     }
 
-    const stroke = build.strokes.at(-1);
+    const stroke = build.strokes[0];
+
     if (stroke.at(-1) === name) return;
 
-    try {
-        buildStroke([...stroke, name]); // same rules check drawLetter uses
-    } catch (err) {
-        setStatus(err.message, true);
+    const new_stroke = [...stroke, name];
+
+    if (!buildStroke(new_stroke)) {
         return;
     }
+
+    // if (build.new_stroke || build.strokes.length === 0) {
+    //     build.strokes.push([name]);
+    //     build.new_stroke = false;
+    //     return refreshBuild();
+    // }
+
+    // const stroke = build.strokes.at(-1);
+    // if (stroke.at(-1) === name) return;
+
+    // try {
+    //     buildStroke([...stroke, name]); // same rules check drawLetter uses
+    // } catch (err) {
+    //     setStatus(err.message, true);
+    //     return;
+    // }
+    
     stroke.push(name);
     refreshBuild();
+}
+
+// in build mode // copy a letter's stations into builder
+function loadLetterIntoBuild(key) {
+    const letter = letters[key];
+
+    try {
+        build.strokes = letter.strokes.map(stroke => [...stroke]);
+        document.getElementById('build-name').value = labelOf(key);
+
+        // frame it with the letter's own bearing, so the generated code matches the original
+        map.fitBounds(letterBounds(buildLetter(letter)), {
+            padding: FIT_PADDING,
+            bearing: letter.bearing ?? 0,
+            duration: 600
+        });
+
+        refreshBuild(); // draws the preview, fills the station list and the hidden code
+    } catch (err) {
+        console.error(err);
+        build.strokes = [];
+        refreshBuild();
+        setStatus(err.message, true);
+    }
 }
 
 function setBuildMode(on) {
@@ -1224,6 +1617,10 @@ function setBuildMode(on) {
     document.getElementById('build-toggle').classList.toggle('active', on);
     map.setLayoutProperty('stations_hit', 'visibility', on ? 'visible' : 'none');
     station_popup.remove();
+    document.getElementById('view-actions').hidden = on;
+    document.getElementById('build-actions').hidden = !on;
+    document.getElementById('rules-panel').hidden = on;
+    document.getElementById('rules-toggle').classList.toggle('active', !on);
 
     // plain map while building (you can still switch it off); back to how it was afterwards
     const plain_checkbox = document.getElementById('plain-map');
@@ -1236,14 +1633,17 @@ function setBuildMode(on) {
     setPlainMap(plain_checkbox.checked);
 
     if (on) {
-        // start from the letter on screen if there's no draft yet (so you can edit it)
-        if (build.strokes.length === 0 && current_letter !== null) {
-            const letter = letters[current_letter];
-            // build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
-            build.strokes = letter.strokes.map(stroke => [...stroke]);
-            build.new_stroke = false;
-            document.getElementById('build-name').value = current_letter;
-        }
+        // // start from the letter on screen if there's no draft yet (so you can edit it)
+        // if (build.strokes.length === 0 && current_letter !== null) {
+        //     const letter = letters[current_letter];
+        //     // build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
+        //     build.strokes = letter.strokes.map(stroke => [...stroke]);
+        //     // build.new_stroke = false;
+        //     document.getElementById('build-name').value = current_letter;
+        // }
+        // 
+        build.strokes = [];
+        document.getElementById('build-name').value = 'A';
         current_letter = null;
         document.querySelectorAll('#letter-buttons button').forEach(b => b.classList.remove('active'));
         refreshBuild();
@@ -1292,7 +1692,7 @@ function setUpBuildMode() {
     map.on('mousemove', 'stations_hit', event => {
         map.getCanvas().style.cursor = 'pointer';
         const feature = event.features[0];
-        station_popup.setLngLat(feature.geometry.coordinates).setText(feature.properties.name).addTo(map);
+        station_popup.setLngLat(feature.geometry.coordinates).setText(displayName(feature.properties.name)).addTo(map);
     });
     map.on('mouseleave', 'stations_hit', () => {
         map.getCanvas().style.cursor = '';
@@ -1306,26 +1706,37 @@ function setUpBuildMode() {
     document.getElementById('build-toggle').addEventListener('click', () => setBuildMode(!build.active));
 
     document.getElementById('build-undo').addEventListener('click', () => {
-        if (build.new_stroke && build.strokes.length > 0) {
-            build.new_stroke = false;          // undo pressing "New stroke"
-        } else if (build.strokes.length > 0) {
-            build.strokes.at(-1).pop();
-            if (build.strokes.at(-1).length === 0) {
-                build.strokes.pop();
-                build.new_stroke = build.strokes.length === 0;
-            }
+        // simplied logic to default to 1 stroke
+        if (build.strokes.length === 0) {
+            return;
         }
+
+        build.strokes[0].pop();
+
+        if (build.strokes[0].length === 0) {
+            build.strokes = [];
+        }
+
+        // if (build.new_stroke && build.strokes.length > 0) {
+        //     build.new_stroke = false;          // undo pressing "New stroke"
+        // } else if (build.strokes.length > 0) {
+        //     build.strokes.at(-1).pop();
+        //     if (build.strokes.at(-1).length === 0) {
+        //         build.strokes.pop();
+        //         build.new_stroke = build.strokes.length === 0;
+        //     }
+        // }
         refreshBuild();
     });
 
-    document.getElementById('build-stroke').addEventListener('click', () => {
-        if (build.strokes.length > 0) build.new_stroke = true;
-        refreshBuild();
-    });
+    // document.getElementById('build-stroke').addEventListener('click', () => {
+    //     if (build.strokes.length > 0) build.new_stroke = true;
+    //     refreshBuild();
+    // });
 
     document.getElementById('build-clear').addEventListener('click', () => {
         build.strokes = [];
-        build.new_stroke = true;
+        // build.new_stroke = true;
         refreshBuild();
     });
 
@@ -1345,11 +1756,42 @@ function setUpBuildMode() {
             document.getElementById('build-code').select(); // fallback: select it so Cmd+C works
             return setStatus('Press Cmd/Ctrl + C to copy the selected text.');
         }
-        setStatus(`Copied! Paste it inside the ${city_key} section of src/letters.js.`);
+        const capital_letter = city_key.charAt(0).toUpperCase() + city_key.slice(1);
+        setStatus(`Copied!\nReady to paste it inside ${capital_letter} alphabet`);
+        setTravel(true);
+    });
+
+    document.getElementById('build-save').addEventListener('click', () => {
+        const strokes = buildStrokesToDraw();
+        if (strokes.length === 0) {
+            return setStatus('Click at least two stations first.', true);
+        }
+
+        const key = document.getElementById('build-name').value.trim() || 'A';
+        saveLetter(key, {
+            bearing: Number(map.getBearing().toFixed(1)),
+            strokes: strokes.map(stroke => [...stroke])
+        });
+
+        // setStatus(`Saved "${key}"`);
+        setStatus(``);
     });
 
     document.getElementById('build-name').addEventListener('input', refreshBuild);
 }
+
+document.addEventListener('keydown', event => {
+    if (!build.active) return;
+
+    if (event.target.matches('input, textarea, select, [contenteditable="true"]')) {
+        return;
+    }
+
+    if (event.ctrlKey && event.key.toLowerCase() === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        document.getElementById('build-undo').click();
+    }
+});
 
 
 function updateBuildCode() {
@@ -1372,6 +1814,12 @@ map.on('load', async () => {
     buildPanel();
     setUpBuildMode();
     buildRouteKey();
+
+    // if build mode was on before switching cities, turn it back on (default to empty letter)
+    if (sessionStorage.getItem('buildActive') === 'true') {
+        setBuildMode(true);
+    }
+    sessionStorage.removeItem('buildActive');
 
     // handy for designing letters from the browser console, e.g.
     //   metro.drawLetter(['Alewife', 'Davis', 'Porter'])

@@ -49,16 +49,25 @@ export const LETTERS = {
             ]
         },
         e: {
-            bearing: 0,
+            bearing: 22.6, 
             strokes: [
-                ["Government Center", "State", "Haymarket", "Government Center", "Park Street", "Downtown Crossing"],
-            ]
+                    ["Government Center", 
+                    "State", 
+                    "Haymarket", 
+                    "Government Center", 
+                    "Park Street", 
+                    "Downtown Crossing"],
+                    ]
         },
         F: {
-            bearing: 0,
+            bearing: -58.2, 
             strokes: [
-                ["Government Center", "Park Street", "South Station", "Downtown Crossing", "State"],
-            ]
+                    ["Government Center", 
+                    "Park Street", 
+                    "South Station", 
+                    "Downtown Crossing", 
+                    "State"],
+                    ]
         },
         g: {
             bearing: 0,
@@ -67,10 +76,15 @@ export const LETTERS = {
             ]
         },
         h: {
-            bearing: 0,
+            bearing: -65.5, 
             strokes: [
-                ["Kendall/MIT", "South Station", "Downtown Crossing", "State", "Aquarium"],
-            ]
+                    ["Kendall/MIT", 
+                    "South Station", 
+                    "Downtown Crossing", 
+                    "Park Street", 
+                    "Government Center", 
+                    "Aquarium"],
+                    ]
         },
         I: {
             bearing: 0,
@@ -273,9 +287,42 @@ export const LETTERS = {
         // D
         // E
         F: {
-            bearing: -0.4,
+            bearing: -9.8,
             strokes: [
                 ["大手町", "神保町", "春日", "本郷三丁目", "上野御徒町", "春日", "神保町", "小川町"],
+            ]
+        },
+        // G
+        // H
+        // I
+        // J
+        // K
+        // L
+        // M
+        // N
+        // O
+        // P
+        // Q
+        // R
+        // S
+        // T
+        // U
+        // V
+        // W
+        // X
+        // Y
+        // Z
+    },
+    nyc: {
+        // A
+        // B
+        // C
+        // D
+        // E
+        F: {
+            bearing: 0,
+            strokes: [
+                ["86 St", "77 St"],
             ]
         },
         // G
