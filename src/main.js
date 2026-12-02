@@ -18,14 +18,22 @@ const CITIES = {
         center: [-71.08, 42.35],
         zoom: 10,
         routes: [
-            { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set()},
-            { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set()},
-            { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set()},
-            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set()},
-            { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set()},
-            { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set()},
-            { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set()},
-            { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set()},
+            { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set(), 
+                name: 'Red Line', abbreviation: 'RL'},
+            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set(), 
+                name: 'Mattapan Line', abbreviation: 'M'},
+            { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set(),
+                name: 'Orange Line', abbreviation: 'OL'},
+            { id: 'Blue', onestop_id: 'r-drt3p-blueline', color: '', stops: new Set(),
+                name: 'Blue Line', abbreviation: 'BL'},
+            { id: 'Green-B', onestop_id: 'r-drt2-b', color: '', stops: new Set(),
+                name: 'Green Line (B)', abbreviation: 'GL-B'},
+            { id: 'Green-C', onestop_id: 'r-drt2-c', color: '', stops: new Set(),
+                name: 'Green Line (C)', abbreviation: 'GL-C'},
+            { id: 'Green-D', onestop_id: 'r-drt2-d', color: '', stops: new Set(),
+                name: 'Green Line (D)', abbreviation: 'GL-D'},
+            { id: 'Green-E', onestop_id: 'r-drt2-e', color: '', stops: new Set(),
+                name: 'Green Line (E)', abbreviation: 'GL-E'},
         ]
     },
     paris: {
@@ -35,22 +43,38 @@ const CITIES = {
         center: [2.3482429871100323, 48.85693592038867],
         zoom: 10,
         routes: [
-            { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set()},
-            { id: '2', onestop_id: 'r-u09w-2', color: '', stops: new Set()},
-            { id: '3', onestop_id: 'r-u09w-3', color: '', stops: new Set()},
-            { id: '4', onestop_id: 'r-u09tv-4', color: '', stops: new Set()},
-            { id: '5', onestop_id: 'r-u09wn-5', color: '', stops: new Set()},
-            { id: '6', onestop_id: 'r-u09tv-6', color: '', stops: new Set()},
-            { id: '7', onestop_id: 'r-u09t-7', color: '', stops: new Set()},
-            { id: '8', onestop_id: 'r-u09t-8', color: '', stops: new Set()},
-            { id: '9', onestop_id: 'r-u09t-9', color: '', stops: new Set()},
-            { id: '10', onestop_id: 'r-u09t-10', color: '', stops: new Set()},
-            { id: '11', onestop_id: 'r-u09w-11', color: '', stops: new Set()},
-            { id: '12', onestop_id: 'r-u09t-12', color: '', stops: new Set()},
-            { id: '13', onestop_id: 'r-u09w-13', color: '', stops: new Set()},
-            { id: '14', onestop_id: 'r-u09t-14', color: '', stops: new Set()},
-            { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set()},
-            { id: '7B', onestop_id: 'r-u09wn-7b', color: '', stops: new Set()},
+            { id: '1', onestop_id: 'r-u09t-1', color: '', stops: new Set(),
+                name: 'Line 1', abbreviation: '1'},
+            { id: '2', onestop_id: 'r-u09w-2', color: '', stops: new Set(),
+                name: 'Line 2', abbreviation: '2'},
+            { id: '3', onestop_id: 'r-u09w-3', color: '', stops: new Set(),
+                name: 'Line 3', abbreviation: '3'},
+            { id: '3B', onestop_id: 'r-u09wn8-3b', color: '', stops: new Set(),
+                name: 'Line 3bis', abbreviation: '3-bis'},
+            { id: '4', onestop_id: 'r-u09tv-4', color: '', stops: new Set(),
+                name: 'Line 4', abbreviation: '4'},
+            { id: '5', onestop_id: 'r-u09wn-5', color: '', stops: new Set(),
+                name: 'Line 5', abbreviation: '5'},
+            { id: '6', onestop_id: 'r-u09tv-6', color: '', stops: new Set(),
+                name: 'Line 6', abbreviation: '6'},
+            { id: '7', onestop_id: 'r-u09t-7', color: '', stops: new Set(),
+                name: 'Line 7', abbreviation: '7'},
+            { id: '7B', onestop_id: 'r-u09wn-7b', color: '', stops: new Set(),
+                name: 'Line 7bis', abbreviation: '7-bis'},
+            { id: '8', onestop_id: 'r-u09t-8', color: '', stops: new Set(),
+                name: 'Line 8', abbreviation: '8'},
+            { id: '9', onestop_id: 'r-u09t-9', color: '', stops: new Set(),
+                name: 'Line 9', abbreviation: '9'},
+            { id: '10', onestop_id: 'r-u09t-10', color: '', stops: new Set(),
+                name: 'Line 10', abbreviation: '10'},
+            { id: '11', onestop_id: 'r-u09w-11', color: '', stops: new Set(),
+                name: 'Line 11', abbreviation: '11'},
+            { id: '12', onestop_id: 'r-u09t-12', color: '', stops: new Set(),
+                name: 'Line 12', abbreviation: '12'},
+            { id: '13', onestop_id: 'r-u09w-13', color: '', stops: new Set(),
+                name: 'Line 13', abbreviation: '13'},
+            { id: '14', onestop_id: 'r-u09t-14', color: '', stops: new Set(),
+                name: 'Line 14', abbreviation: '14'},
         ]
     },
     tokyo: {
@@ -61,19 +85,32 @@ const CITIES = {
         center: [139.75767, 35.69044],
         zoom: 10,
         routes: [
-            { id: 'toei_1', onestop_id: 'r-xn76-浅草線', color: '', stops: new Set()},
-            { id: 'toei_2', onestop_id: 'r-xn77-三田線', color: '', stops: new Set()},
-            { id: 'toei_3', onestop_id: 'r-xn77-新宿線', color: '', stops: new Set()},
-            { id: 'toei_4', onestop_id: 'r-xn77-大江戸線', color: '', stops: new Set()},
-            { id: 'tokyometro_1', onestop_id: 'r-xn77h-銀座線', color: '', stops: new Set()},
-            { id: 'tokyometro_2', onestop_id: 'r-xn77-丸ノ内線', color: '', stops: new Set()},
-            { id: 'tokyometro_3', onestop_id: 'r-xn77-日比谷線', color: '', stops: new Set()},
-            { id: 'tokyometro_4', onestop_id: 'r-xn77-東西線', color: '', stops: new Set()},
-            { id: 'tokyometro_5', onestop_id: 'r-xn77-千代田線', color: '', stops: new Set()},
-            { id: 'tokyometro_6', onestop_id: 'r-xn77-有楽町線', color: '', stops: new Set()},
-            { id: 'tokyometro_7', onestop_id: 'r-xn77-半蔵門線', color: '', stops: new Set()},
-            { id: 'tokyometro_8', onestop_id: 'r-xn77-南北線', color: '', stops: new Set()},
-            { id: 'tokyometro_9', onestop_id: 'r-xn77-副都心線', color: '', stops: new Set()},
+            { id: 'toei_1', onestop_id: 'r-xn76-浅草線', color: '', stops: new Set(),
+                name: 'Asakusa Line', abbreviation: 'A'},
+            { id: 'toei_2', onestop_id: 'r-xn77-三田線', color: '', stops: new Set(),
+                name: 'Mita Line', abbreviation: 'I'},
+            { id: 'toei_3', onestop_id: 'r-xn77-新宿線', color: '', stops: new Set(),
+                name: 'Shinjuku Line', abbreviation: 'S'},
+            { id: 'toei_4', onestop_id: 'r-xn77-大江戸線', color: '', stops: new Set(),
+                name: 'Oedo Line', abbreviation: 'E'},
+            { id: 'tokyometro_1', onestop_id: 'r-xn77h-銀座線', color: '', stops: new Set(),
+                name: 'Ginza Line', abbreviation: 'G'},
+            { id: 'tokyometro_2', onestop_id: 'r-xn77-丸ノ内線', color: '', stops: new Set(),
+                name: 'Marunouchi Line', abbreviation: 'M'},
+            { id: 'tokyometro_3', onestop_id: 'r-xn77-日比谷線', color: '', stops: new Set(),
+                name: 'Hibiya Line', abbreviation: 'H'},
+            { id: 'tokyometro_4', onestop_id: 'r-xn77-東西線', color: '', stops: new Set(),
+                name: 'Tozai Line', abbreviation: 'T'},
+            { id: 'tokyometro_5', onestop_id: 'r-xn77-千代田線', color: '', stops: new Set(),
+                name: 'Chiyoda Line', abbreviation: 'C'},
+            { id: 'tokyometro_6', onestop_id: 'r-xn77-有楽町線', color: '', stops: new Set(),
+                name: 'Yurakucho Line', abbreviation: 'Y'},
+            { id: 'tokyometro_7', onestop_id: 'r-xn77-半蔵門線', color: '', stops: new Set(),
+                name: 'Hanzomon Line', abbreviation: 'Z'},
+            { id: 'tokyometro_8', onestop_id: 'r-xn77-南北線', color: '', stops: new Set(),
+                name: 'Namboku Line', abbreviation: 'N'},
+            { id: 'tokyometro_9', onestop_id: 'r-xn77-副都心線', color: '', stops: new Set(),
+                name: 'Fukutoshin Line', abbreviation: 'F'},
         ]
     },
 };
@@ -87,23 +124,36 @@ const map = new maplibregl.Map({
     style: 'https://tiles.openfreemap.org/styles/dark', //TODO change style
     center: city.center,
     zoom: city.zoom,
+    attributionControl: false,
     // keeps the last frame readable so the map canvas can be recorded/exported
     canvasContextAttributes: { preserveDrawingBuffer: true }
     }
 );
 
 map.addControl(new maplibregl.NavigationControl());
+map.addControl(
+    new maplibregl.AttributionControl({ compact: true }),
+    'top-right'
+);
+
+const attributionButton = map.getContainer().querySelector('.maplibregl-ctrl-attrib-button');
+attributionButton?.click();
 
 // ---------------------------------------------------------------------------
 // Network data (filled in by initializeMap, used by the letter functions)
 // ---------------------------------------------------------------------------
+const STATIONS = {
+    boston: new Map(),
+    paris: new Map(),
+    tokyo: new Map(),
+};
 
 const routes = city.routes;
 
 const route_segments = new Map(); // {from, {to, [{line_id, coordinates, avg_duration},...]}}
 // ^ segments include coordinates for stations at start and end
 
-const stations = new Map(); // {station name, {name, coordinates, lines: Set of line ids}}
+const stations = STATIONS[city_key] ?? {};; // {station name, {name, coordinates, lines: Set of line ids}}
 
 // load JSON data
 async function loadRoute(folder, filename) {
@@ -1003,6 +1053,37 @@ function buildPanel() {
     });
 }
 
+// creates key/list of all routes and their colors
+function buildRouteKey() {
+    const route_container = document.getElementById('city-lines');
+    
+    for (const route of routes) {
+        const item = document.createElement('div');
+        item.className = 'route-key-item';
+        const circle = document.createElement('span');
+        circle.className = 'route-key-color';
+        const name = document.createElement('span');
+
+        name.textContent = route.name;
+        circle.style.backgroundColor = `#${route.color}`;
+        item.append(circle, name);
+        route_container.appendChild(item);
+    }
+
+    const button = document.getElementById('route-key-button');
+
+    button.addEventListener('click', () => {
+        const is_hidden = route_container.hidden;
+
+        route_container.hidden = !is_hidden;
+        button.setAttribute('aria-expanded', String(is_hidden));
+        button.setAttribute(
+            'aria-label',
+            is_hidden ? 'Hide route key' : 'Show route key'
+        );
+    });
+}
+
 
 // ---------------------------------------------------------------------------
 // Plain map: hide the basemap's streets, buildings and place names
@@ -1263,10 +1344,14 @@ function setUpBuildMode() {
 
 
 map.on('load', async () => {
+    // const attributionButton = map.getContainer().querySelector('.maplibregl-ctrl-attrib-button');
+    attributionButton?.click();
+
     rememberBasemapLayers();
     await initializeMap();
     buildPanel();
     setUpBuildMode();
+    buildRouteKey();
 
     // handy for designing letters from the browser console, e.g.
     //   metro.drawLetter(['Alewife', 'Davis', 'Porter'])

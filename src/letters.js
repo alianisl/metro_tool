@@ -138,7 +138,6 @@ export const LETTERS = {
     },
 
     tokyo: {
-        // placeholder: Toei Mita Line, Sugamo (巣鴨) south to Hibiya (日比谷)
         // A
         // B
         // C
