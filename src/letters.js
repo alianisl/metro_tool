@@ -183,15 +183,60 @@ export const LETTERS = {
     },
 
     paris: {
-        // A
-        // B
-        // C
-        // D
-        // E
-        // F
-        // G
-        // H
-        // I
+        A: {
+            bearing: 0,
+            strokes: [
+                ["Riquet", "Stalingrad", "Louis Blanc", "Jaurès", "Stalingrad", "Jaurès", "Laumière"],
+            ]
+        },
+        b: {
+            bearing: 0,
+            strokes: [
+                ["Raspail", "Edgar Quinet", "Montparnasse Bienvenue", "Falguière", "Pasteur", "Montparnasse Bienvenue"],
+            ]
+        },
+        C: {
+            bearing: 0,
+            strokes: [
+                ["Saint-Lazare", "Miromesnil", "Champs-Élysées - Clemenceau", "Concorde"],
+            ]
+        },
+        d: {
+            bearing: 0,
+            strokes: [
+                ["Lamarck - Caulaincourt", "Abbesses", "Pigalle", "Saint-Georges", "Notre-Dame-de-Lorette", "Trinité - d'Estienne d'Orves", "Saint-Lazare", "Liège", "Place de Clichy", "Blanche", "Pigalle"],
+            ]
+        },
+        e: {
+            bearing: 0,
+            strokes: [
+                ["Opéra", "Richelieu - Drouot", "Chaussée d'Antin - La Fayette", "Opéra", "Quatre Septembre"],
+            ]
+        },
+        F: {
+            bearing: 0,
+            strokes: [
+                ["Reuilly - Diderot", "Gare de Lyon", "Bercy", "Dugommier", "Bercy", "Cour Saint-Emilion"],
+            ]
+        },
+        g: {
+            bearing: 0,
+            strokes: [
+                ["Place des Fêtes", "Pré-Saint-Gervais", "Danube", "Botzaris", "Place des Fêtes", "Jourdain", "Pyrénées", "Belleville", "Colonel Fabien"],
+            ]
+        },
+        h: {
+            bearing: 0,
+            strokes: [
+                ["Crimée", "Riquet", "Stalingrad", "Louis Blanc", "Stalingrad", "Jaurès", "Colonel Fabien"],
+            ]
+        },
+        I: {
+            bearing: 0,
+            strokes: [
+                ["Jules Joffrin", "Marcadet - Poissonniers", "Marx Dormoy", "Marcadet - Poissonniers", "Château Rouge", "Barbès - Rochechouart", "Anvers", "Barbès - Rochechouart", "La Chapelle"],
+            ]
+        },
         // J
         // K
         // L
