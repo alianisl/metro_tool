@@ -124,6 +124,7 @@ const map = new maplibregl.Map({
     style: 'https://tiles.openfreemap.org/styles/dark', //TODO change style
     center: city.center,
     zoom: city.zoom,
+    bearing: 0,
     attributionControl: false,
     // keeps the last frame readable so the map canvas can be recorded/exported
     canvasContextAttributes: { preserveDrawingBuffer: true }
@@ -703,7 +704,8 @@ function buildStroke(station_list) {
 // letter = list of strokes (or one stroke written as a plain list of stations)
 // returns a list of strokes, each a list of segments
 function buildLetter(letter) {
-    const strokes = typeof letter[0] === 'string' ? [letter] : letter;
+    // const strokes = typeof letter[0] === 'string' ? [letter] : letter;
+    const strokes = letter.strokes;
 
     return strokes.map((stroke, s) => {
         if (stroke.length < 2) {
@@ -746,7 +748,7 @@ function letterBounds(strokes) {
 // options.hidden: add the layers with no geometry yet (animateLetter fills them in)
 // returns the strokes (lists of segments) so other functions can reuse them
 function drawLetter(letter, options = {}) {
-    const { name = 'letter', hidden = false, fit = true } = options;
+    const { name = 'letter', hidden = false, fit = true, bearing } = options;
     const pass_count = new Map();
 
     const strokes = buildLetter(letter); // throws before anything is drawn if the letter is invalid
@@ -766,7 +768,11 @@ function drawLetter(letter, options = {}) {
         });
     });
 
-    if (fit) map.fitBounds(letterBounds(strokes), { padding: FIT_PADDING, duration: 600 });
+    if (fit) map.fitBounds(letterBounds(strokes), { 
+        padding: FIT_PADDING, 
+        bearing: bearing ?? map.getBearing(),
+        duration: 600 
+    });
 
     return strokes;
 }
@@ -972,11 +978,12 @@ async function showLetter(key) {
     try {
         updateNetworkColor();
         setStatus(`Drawing ${key}...`);
-        const finished = await animateLetter(letters[key], { name: key });
+        const finished = await animateLetter(letters[key], { name: key, bearing: letters[key].bearing ?? 0 });
         if (finished) {
             setStatus(`${key}: done`);
             
-            build.strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
+            // build.strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
+            build.strokes = letters[key].strokes;
             setTravel(true);
         }
     } catch (err) {
@@ -1030,7 +1037,7 @@ function buildPanel() {
         try {
             // frame the letter before recording starts, so the video opens on it
             clearLetter();
-            map.fitBounds(letterBounds(buildLetter(letters[key])), { padding: FIT_PADDING, duration: 0 });
+            map.fitBounds(letterBounds(buildLetter(letters[key])), { padding: FIT_PADDING, bearing: letters[key].bearing ?? 0, duration: 0 });
             await Promise.race([new Promise(resolve => map.once('idle', resolve)), sleep(3000)]);
 
             const filename = await recordCanvas(
@@ -1148,11 +1155,12 @@ function buildStrokesToDraw() {
 
 // the letter as text, ready to paste into src/letters.js
 function buildCode() {
+    const letter_bearing = map.getBearing().toFixed(1);
     const raw_name = document.getElementById('build-name').value.trim() || 'A';
     const name = /^[A-Za-z]$/.test(raw_name) ? raw_name : JSON.stringify(raw_name);
     const lines = buildStrokesToDraw().map(stroke =>
-        `            [${stroke.map(station => JSON.stringify(station)).join(', ')}],`);
-    return `        ${name}: [\n${lines.join('\n')}\n        ],`;
+        `              [${stroke.map(station => JSON.stringify(station)).join(', \n               ')}],\n`);
+    return `${name}: {\n    bearing: ${letter_bearing}, \n    strokes: [\n${lines.join('\n')}             ]\n   },`;
 }
 
 function refreshBuild() {
@@ -1231,7 +1239,8 @@ function setBuildMode(on) {
         // start from the letter on screen if there's no draft yet (so you can edit it)
         if (build.strokes.length === 0 && current_letter !== null) {
             const letter = letters[current_letter];
-            build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
+            // build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
+            build.strokes = letter.strokes.map(stroke => [...stroke]);
             build.new_stroke = false;
             document.getElementById('build-name').value = current_letter;
         }
@@ -1323,7 +1332,7 @@ function setUpBuildMode() {
     document.getElementById('build-play').addEventListener('click', async () => {
         const strokes = buildStrokesToDraw();
         if (strokes.length === 0) return setStatus('Click at least two stations first.', true);
-        await animateLetter(strokes, { name: 'build' });
+        await animateLetter(strokes, { name: 'build', bearing: map.getBearing() });
         refreshBuild();
     });
 
@@ -1341,6 +1350,17 @@ function setUpBuildMode() {
 
     document.getElementById('build-name').addEventListener('input', refreshBuild);
 }
+
+
+function updateBuildCode() {
+    document.getElementById('build-code').value = buildCode();
+}
+
+map.on('rotate', () => {
+    if (build.active && buildStrokesToDraw().length > 0) {
+        updateBuildCode();
+    }
+});
 
 
 map.on('load', async () => {
