@@ -15,5 +15,13 @@
     "Wall St": {"max_km": 0.1},
     "Canal St": {"max_km": 0.3},
     "Chambers St": {"max_km": 0.1},
-    "Brooklyn Bridge-City Hall": {"group": "Chambers St", "max_km": 0.4}
+    "Brooklyn Bridge-City Hall": {"group": "Chambers St", "max_km": 0.4},
+    "42 St-Port Authority Bus Terminal": { "group": "Times Sq-42 St" },
+    "5 Av": { "group": "42 St-Bryant Pk" },
+    "Bleecker St": { "group": "Broadway-Lafayette St" },
+    "Court Sq": { "group": "Court Sq-23 St" },
+    "74 St-Broadway": { "group": "Jackson Hts-Roosevelt Av" },
+    "Court St": { "group": "Borough Hall" },
+    "51 St": { "group": "Lexington Av/53 St" },
+    "Botanic Garden": { "group": "Franklin Av-Medgar Evers College" }
 }
