@@ -26,5 +26,5 @@
     "Botanic Garden": { "group": "Franklin Av-Medgar Evers College" },
     "28 St": {"group": "28 St", "max_km": 0.1},
     "23 St": {"group": "23 St", "max_km": 0.1},
-    "34 St-Herald Sq": {"group": "34 St-Herald Sq", "max_km": 0.1}
+    "34 St-Penn Station": {"group": "34 St-Penn Station", "max_km": 0}
 }
