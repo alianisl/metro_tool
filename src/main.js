@@ -610,6 +610,7 @@ function bendToFit(coordinates, start, end) {
 
 async function initializeMap() {
     await loadStationNames();
+    await loadOverwriteNames();
 
     const all_routes = await loadRoute(city.folder, 'routes.json');
 
@@ -799,15 +800,33 @@ function looseName(name) {
 const station_aliases = new Map(); /// loose spelling -> [{ key, coordinates }, ...]
 const SAME_STATION_KM = 0.4; // km threshold for whether it's actually same station
 
+const overwrite_names = new Map();
+async function loadOverwriteNames() {
+    try {
+        const data = await loadRoute(city.folder, 'overwrite_names.json');
+        
+        for (const [original, canonical] of Object.entries(data)) {
+            if (canonical) {
+                overwrite_names.set(looseName(original), canonical);
+            }
+        }
+    } catch {
+        // no file necessary
+    }
+}
 function canonicalName(name, coordinates) {
-    const loose = looseName(name);
+    const canonical = overwrite_names.get(looseName(name)) ?? name;
+    const loose = looseName(canonical);
+
     if (!station_aliases.has(loose)) {
         station_aliases.set(loose, []);
     }
     const group = station_aliases.get(loose);
 
+    station_aliases.set(looseName(name), group); // let OG name resolve to canonical group
+
     if (!coordinates) {
-        return group[0]?.key ?? name;
+        return group[0]?.key ?? canonical;
     }
 
     const near = group.find(g => distanceKm(g.coordinates, coordinates) < SAME_STATION_KM);
@@ -816,7 +835,7 @@ function canonicalName(name, coordinates) {
     }
 
     // first one keeps plain name, further get " #2", " #3", etc.
-    const key = group.length === 0 ? name : `${name} #${group.length + 1}`;
+    const key = group.length === 0 ? canonical : `${canonical} #${group.length + 1}`;
     group.push({ key, coordinates });
     return key;
 }
@@ -1647,6 +1666,8 @@ function buildRouteKey() {
 
         route_container.hidden = !is_hidden;
         button.classList.toggle('active', is_hidden);
+
+        // button.textContent = is_hidden ? 'v' : '^';
 
         button.setAttribute('aria-expanded', String(is_hidden));
         button.setAttribute(
