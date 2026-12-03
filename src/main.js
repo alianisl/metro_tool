@@ -248,7 +248,6 @@ const TIME_CATEGORIES = {
 };
 
 const requested_time = new URLSearchParams(window.location.search).get('time');
-// const time_key = requested_time in TIME_CATEGORIES ? requested_time : 'all';
 const time_key = 'all';
 
 if (requested_time) {
@@ -339,7 +338,7 @@ async function loadRoute(folder, filename) {
 }
 
 // draw route
-// options.width / options.before_id are optional (letters are drawn thicker and under the station dots)
+// options.width // options.before_id are optional (letters are drawn thicker and under the station dots)
 function drawRoute(route_coordinates, route_name, route_color, options = {}) {
     const { width = 3, before_id } = options;
 
@@ -885,25 +884,11 @@ function fillInStations(from, to, wanted_line = null) {
 // segment: {from, to, line_id, coordinates, color, distance_km}
 function buildStroke(station_list, line_list = []) {
     const segments = [];
-    // let current_line = null; // prefer staying on the same train
 
     for (let i = 0; i < station_list.length - 1; i++) {
         const from = resolveStation(station_list[i]);
         const to = resolveStation(station_list[i + 1]);
         if (from === to) continue;
-
-        // // outer key: from, inner key: to
-        // let path = [from, to];
-        // if (!route_segments.get(from).has(to)) {
-        //     const filled = fillInStations(from, to, current_line);
-        //     path = filled.path;
-        //     current_line = filled.line_id;
-        // }
-
-        // // direct hop or filled in, always on highest-layer line that connects them
-        // const filled = fillInStations(from, to);
-        // const path = filled.path;
-        // current_line = filled.line_id;
 
         // the saved line for this hop if it still connects them, else the top layer
         const { path, line_id } = fillInStations(from, to, line_list[i + 1]);
@@ -911,7 +896,6 @@ function buildStroke(station_list, line_list = []) {
         for (let k = 0; k < path.length - 1; k++) {
             const entries = route_segments.get(path[k]).get(path[k + 1]);
             const entry = entries.find(ent => ent.line_id === line_id) ?? entries[0];
-            // current_line = entry.line_id;
 
             // Pieces meet exactly at stations (see snapToStations); this is only a safety
             // net that joins any leftover gap so the stroke always stays in one piece.
@@ -957,7 +941,7 @@ function routeCeiling() {
 }
 
 // for route circle key
-let hovered_route = null;// route id currently hovered in key
+let hovered_route = null; // route id currently hovered in key
 let hovered_prev_width = null; // line width before hover
 const key_active = new Set(); // routes used by letter on screen
 
@@ -1058,14 +1042,6 @@ function resetRouteHover() {
         }
         hovered_route = null;
     }
-
-    // for (const route of routes) {
-    //     const layer_id = `${route.id.toLowerCase()}_layer`;
-
-    //     if (map.getLayer(layer_id)) {
-    //         map.moveLayer(layer_id, ceiling); // in `routes` order
-    //     }
-    // }
 
     for (const route of routes) {
         const layer_id = `${route.id.toLowerCase()}_layer`;
@@ -1336,11 +1312,6 @@ const labelOf = key => letters[key]?.label ?? key; // name displayed on buttons 
 
 // additional information displayed for current letter
 function setTravel(active = false) {
-    // const status = document.getElementById('travel-info');
-    // status.style.whiteSpace = 'pre-line';
-
-    // const strokes = build.active ? buildStrokesToDraw() : (letters[current_letter]?.strokes ?? []);
-
     const letter = build.active ? buildDraft() : letters[current_letter];
     const strokes = letter?.strokes ?? [];
     const lines = letter?.lines ?? [];
@@ -1350,20 +1321,12 @@ function setTravel(active = false) {
         return;
     }
 
-    // const strokes = build.strokes;
     // calculate total travel time (across all strokes)
     const totalSeconds = strokes.reduce((total, stroke, s) => total + travelDurationCalcSec(stroke, lines[s]), 0);
     // calculate total travel distance (across all strokes) in km
     const totalDistance = strokes.reduce((total, stroke, s) => total + travelDistanceKm(stroke, lines[s]), 0);    const totalMiles = totalDistance * 0.6214;
     // adding visual for bearing
     const bearing = build.active ? map.getBearing() : (letters[current_letter]?.bearing ?? map.getBearing());
-            
-    // if (active) {
-    //     status.textContent = `Travel Time: ${formatTravelTime(totalSeconds)} \nTravel Distance: ${totalDistance} km \nBearing: ${bearing.toFixed(1)}°`;
-    //     // Bearing: 0° for North up, 90° for East up
-    // } else {
-        // status.textContent = '';
-    // }
 
     travel_card.textContent =
         `Orientation: ${bearing.toFixed(1)}°\n` +
@@ -1382,9 +1345,7 @@ function setStatus(text, is_error = false) {
 }
 
 function updateNetworkColor() {
-    // const show_color = document.getElementById('color-network').checked;
     const letter_on_screen = current_letter !== null || build.active;
-    // setNetworkMuted(letter_on_screen && !show_color);
     setNetworkMuted(letter_on_screen);
 }
 
@@ -1408,11 +1369,8 @@ async function showLetter(key) {
         setStatus(`Drawing ${labelOf(key)}...`);
         const finished = await animateLetter(letters[key], { name: key, bearing: letters[key].bearing ?? 0 });
         if (finished) {
-            // setStatus(`${key}: done`);
             setStatus(``);
             
-            // build.strokes = (typeof letters[key][0] === 'string') ? [letters[key]] : letters[key];
-            // build.strokes = letters[key].strokes;
             setTravel(true);
         }
     } catch (err) {
@@ -1458,7 +1416,6 @@ function sortLetterButtons() {
             return by_name;
         }
 
-        // if same letter, official letter goes first
         return (a.dataset.saved === 'true') - (b.dataset.saved === 'true');
     });
 
@@ -1538,7 +1495,6 @@ function buildPanel() {
                 const params = new URLSearchParams(window.location.search);
                 params.set('city', key);
                 window.location.search = params.toString();
-                // window.location.search = `?city=${key}`;
             }
         });
         city_container.appendChild(button);
@@ -1548,25 +1504,11 @@ function buildPanel() {
         setStatus(`No ${city.name} letters yet. Add them in src/letters.js.`);
     }
 
-    // const container = document.getElementById('letter-buttons');
-    // for (const key of Object.keys(letters)) {
-    //     const button = document.createElement('button');
-    //     button.textContent = key;
-    //     button.dataset.letter = key;
-    //     // clicking the letter that's showing turns it off (toggle)
-    //     button.addEventListener('click', () => {
-    //         if (build.active) return loadLetterIntoBuild(key);
-    //         showLetter(current_letter === key ? null : key);
-    //     });
-    //     container.appendChild(button);
-    // }
-
     for (const key of Object.keys(letters)) {
         addLetterButton(key);
     }
     sortLetterButtons();
 
-    // document.getElementById('color-network').addEventListener('change', updateNetworkColor);
     document.getElementById('plain-map').addEventListener('change', event => setPlainMap(event.target.checked));
     document.getElementById('hide-names').addEventListener('change', updateStationLabels);
 
@@ -1643,26 +1585,6 @@ function buildPanel() {
     document.getElementById('rules-toggle').addEventListener('click', () => {
         setBuildMode(!build.active);
     });
-
-    // /// Start /// for "Time of day"
-    // const time_select = document.getElementById('time-category');
-    // for (const [key, cat] of Object.entries(TIME_CATEGORIES)) {
-    //     const option = document.createElement('option');
-    //     option.value = key;
-    //     option.textContent = cat.label;
-    //     option.selected = key === time_key;
-    //     time_select.appendChild(option);
-    // }
-
-    // // network is rebuilt for new category, so the page reloads (like switching city)
-    // time_select.addEventListener('change', () => {
-    //     sessionStorage.setItem('buildActive', String(build.active));
-    //     const params = new URLSearchParams(window.location.search);
-    //     params.set('time', time_select.value);
-    //     window.location.search = params.toString();
-    // });
-
-    // /// End /// for "Time of day"
 }
 
 // creates key/list of all routes and their colors
@@ -1856,7 +1778,6 @@ const build = {
     active: false,
     strokes: [],        // stations clicked, one list per stroke: [['Harvard', 'Davis'], ...]
     lines: [], // parallel to strokes (at i, line corresponds with station) // lines ridden when arriving at station
-    // new_stroke: true    // true = the next click starts a new stroke
 };
 
 const BUILD_HIGHLIGHT = '#ffd400'; // reachable stations + current station
@@ -1908,11 +1829,6 @@ function buildDraft() {
 function buildStrokesToDraw() {
     return buildDraft().strokes;
 }
-
-// function buildStrokesToDraw() {
-//     return build.strokes.filter(stroke => stroke.length >= 2);
-// }
-
 
 
 // the letter as text, ready to paste into src/letters.js
@@ -1984,8 +1900,6 @@ function refreshBuild() {
     const in_focus = ['in', ['get', 'name'], ['literal', focus ?? []]];
     build.focus = focus;
     updateStationLabels();
-    // map.setFilter('stations_labels', focus ? in_focus : null);
-    // map.setLayerZoomRange('stations_labels', focus ? 0 : 12, 24);
     map.setPaintProperty('stations_layer', 'circle-stroke-opacity', focus ? ['case', in_focus, 1, 0.3] : 1);
 
     document.getElementById('build-code').value = strokes.length > 0 ? buildCode() : '';
@@ -2019,22 +1933,6 @@ function onBuildClick(name) {
             return setStatus(err.message, true);
         }
     }
-
-    // if (build.new_stroke || build.strokes.length === 0) {
-    //     build.strokes.push([name]);
-    //     build.new_stroke = false;
-    //     return refreshBuild();
-    // }
-
-    // const stroke = build.strokes.at(-1);
-    // if (stroke.at(-1) === name) return;
-
-    // try {
-    //     buildStroke([...stroke, name]); // same rules check drawLetter uses
-    // } catch (err) {
-    //     setStatus(err.message, true);
-    //     return;
-    // }
     
     stroke.push(name);
     build.lines[0].push(line);
@@ -2088,8 +1986,7 @@ function setBuildMode(on) {
     }
     setPlainMap(plain_checkbox.checked);
 
-    // hide station names while building (you can still turn them back on); back to how it was afterwards
-    // afterwards back to how the user had it
+    // hide station names while building
     const names_checkbox = document.getElementById('hide-names');
     if (on) {
         build.names_before = names_checkbox.checked;
@@ -2101,8 +1998,12 @@ function setBuildMode(on) {
 
     if (on) {
         if (current_letter !== null) {
-            // load the currently displayed letter into the builder
+            // load currently displayed letter into builder
             loadLetterIntoBuild(current_letter);
+
+            // deactivate letter and restore default visuals
+            current_letter = null;
+            document.querySelectorAll('#letter-buttons button').forEach(b => b.classList.remove('active'));
         } else {
             // start with a blank letter
             build.strokes = [];
@@ -2116,27 +2017,6 @@ function setBuildMode(on) {
         setStatus('');
     }
 
-    // if (on) {
-    //     // // start from the letter on screen if there's no draft yet (so you can edit it)
-    //     // if (build.strokes.length === 0 && current_letter !== null) {
-    //     //     const letter = letters[current_letter];
-    //     //     // build.strokes = (typeof letter[0] === 'string' ? [letter] : letter).map(stroke => [...stroke]);
-    //     //     build.strokes = letter.strokes.map(stroke => [...stroke]);
-    //     //     // build.new_stroke = false;
-    //     //     document.getElementById('build-name').value = current_letter;
-    //     // }
-    //     // 
-    //     build.strokes = [];
-    //     build.lines = [];
-    //     document.getElementById('build-name').value = 'A';
-    //     // current_letter = null;
-    //     // document.querySelectorAll('#letter-buttons button').forEach(b => b.classList.remove('active'));
-    //     refreshBuild();
-    // } else {
-    //     clearLetter();
-    //     refreshBuild();
-    //     setStatus('');
-    // }
     updateNetworkColor();
 }
 
@@ -2204,31 +2084,12 @@ function setUpBuildMode() {
             build.lines = [];
         }
 
-        // if (build.strokes[0].length === 0) {
-        //     build.strokes = [];
-        // }
-
-        // if (build.new_stroke && build.strokes.length > 0) {
-        //     build.new_stroke = false;          // undo pressing "New stroke"
-        // } else if (build.strokes.length > 0) {
-        //     build.strokes.at(-1).pop();
-        //     if (build.strokes.at(-1).length === 0) {
-        //         build.strokes.pop();
-        //         build.new_stroke = build.strokes.length === 0;
-        //     }
-        // }
         refreshBuild();
     });
-
-    // document.getElementById('build-stroke').addEventListener('click', () => {
-    //     if (build.strokes.length > 0) build.new_stroke = true;
-    //     refreshBuild();
-    // });
 
     document.getElementById('build-clear').addEventListener('click', () => {
         build.strokes = [];
         build.lines = [];
-        // build.new_stroke = true;
         refreshBuild();
     });
 
@@ -2301,7 +2162,6 @@ map.on('rotate', () => {
 
 
 map.on('load', async () => {
-    // const attributionButton = map.getContainer().querySelector('.maplibregl-ctrl-attrib-button');
     attributionButton?.click();
 
     rememberBasemapLayers();
