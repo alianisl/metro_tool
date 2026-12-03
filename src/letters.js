@@ -25,40 +25,40 @@
 export const LETTERS = {
     boston: {
         A: {
-            bearing: 25.9,
+            bearing: 25.9, 
             strokes: [
-                ['Boylston', 'Park Street', 'Government Center', 'State', 'Downtown Crossing', 'Park Street', 'Downtown Crossing', 'Chinatown']
+                ["Boylston", "Park Street", "Government Center", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "Chinatown"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Green-E", "Blue", "Orange", "Red", "Red", "Orange"],
+            ]
         },
         b: {
-            bearing: 26.3,
+            bearing: 26.3, 
             strokes: [
                 ["Haymarket", "Park Street", "Downtown Crossing", "State", "Government Center"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Red", "Orange", "Blue"],
+            ]
         },
         C: {
-            bearing: 18.4,
+            bearing: 18.4, 
             strokes: [
                 ["Aquarium", "Government Center", "Park Street", "South Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Blue", "Green-E", "Red"],
+            ]
         },
         d: {
-            bearing: -5.7,
+            bearing: -5.7, 
             strokes: [
                 ["North Station", "Downtown Crossing", "Park Street", "Government Center", "State"],
             ],
             lines: [
-                []
-            ],
+                [null, "Orange", "Red", "Green-E", "Blue"],
+            ]
         },
         e: {
             bearing: 22.6, 
@@ -66,8 +66,8 @@ export const LETTERS = {
                 ["Government Center", "State", "Haymarket", "Government Center", "Park Street", "Downtown Crossing"],
             ],
             lines: [
-                []
-            ],
+                [null, "Blue", "Orange", "Green-E", "Green-E", "Red"],
+            ]
         },
         F: {
             bearing: -58.2, 
@@ -75,8 +75,8 @@ export const LETTERS = {
                 ["Government Center", "Park Street", "South Station", "Downtown Crossing", "State"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Red", "Red", "Orange"],
+            ]
         },
         g: {
             bearing: 28.3, 
@@ -84,8 +84,8 @@ export const LETTERS = {
                 ["Downtown Crossing", "State", "Government Center", "Park Street", "Downtown Crossing", "Back Bay"],
             ],
             lines: [
-                []
-            ],
+                [null, "Orange", "Blue", "Green-E", "Red", "Orange"],
+            ]
         },
         h: {
             bearing: -65.5, 
@@ -102,44 +102,44 @@ export const LETTERS = {
                 ["Government Center", "Aquarium", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "South Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Blue", "Blue", "Orange", "Red", "Red", "Red"],
+            ]
         },
         J: {
-            bearing: 0,
+            bearing: 0.0, 
             strokes: [
                 ["Fields Corner", "Ashmont", "Central Avenue"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Mattapan"],
+            ]
         },
-        K: {
-            bearing: -58.3,
+        k: {
+            bearing: -58.3, 
             strokes: [
                 ["Charles/MGH", "Downtown Crossing", "North Station", "State", "Aquarium", "State", "Downtown Crossing", "South Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Orange", "Orange", "Blue", "Blue", "Orange", "Red"],
+            ]
         },
         L: {
-            bearing: -58.2,
+            bearing: -58.2, 
             strokes: [
                 ["Charles/MGH", "Park Street", "Government Center"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Green-E"],
+            ]
         },
         M: {
-            bearing: 74.2,
+            bearing: 74.2, 
             strokes: [
                 ["Babcock Street", "Kenmore", "Coolidge Corner", "Kenmore", "Brookline Village"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-B", "Green-C", "Green-C", "Green-D"],
+            ]
         },
         n: {
             bearing: 28.9, 
@@ -147,53 +147,53 @@ export const LETTERS = {
                 ["Tufts Medical Center", "Downtown Crossing", "Broadway"],
             ],
             lines: [
-                []
-            ],
+                [null, "Orange", "Red"],
+            ]
         },
         O: {
-            bearing: 25.1,
+            bearing: 25.1, 
             strokes: [
                 ["Government Center", "State", "Downtown Crossing", "Park Street", "Government Center"],
             ],
             lines: [
-                []
-            ],
+                [null, "Blue", "Orange", "Red", "Green-E"],
+            ]
         },
         P: {
-            bearing: -60.9,
+            bearing: -60.9, 
             strokes: [
                 ["South Station", "Park Street", "Government Center", "State", "Downtown Crossing"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Green-E", "Blue", "Orange"],
+            ]
         },
         q: {
-            bearing: 23.3,
+            bearing: 23.3, 
             strokes: [
                 ["State", "Government Center", "Park Street", "Downtown Crossing", "Tufts Medical Center", "Downtown Crossing", "State"],
             ],
             lines: [
-                []
-            ],
+                [null, "Blue", "Green-E", "Red", "Orange", "Orange", "Orange"],
+            ]
         },
         R: {
-            bearing: 26.2,
+            bearing: 26.2, 
             strokes: [
                 ["Copley", "Government Center", "State", "Downtown Crossing", "Park Street", "Downtown Crossing", "Broadway"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Blue", "Orange", "Red", "Red", "Red"],
+            ]
         },
         S: {
-            bearing: -31.1,
+            bearing: -31.1, 
             strokes: [
                 ["Government Center", "Park Street", "Broadway"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Red"],
+            ]
         },
         T: {
             bearing: 32.9, 
@@ -201,8 +201,8 @@ export const LETTERS = {
                 ["Park Street", "Downtown Crossing", "Tufts Medical Center", "Downtown Crossing", "South Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Orange", "Orange", "Red"],
+            ]
         },
         u: {
             bearing: -22.8, 
@@ -210,137 +210,137 @@ export const LETTERS = {
                 ["Charles/MGH", "Park Street", "North Station", "State"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Green-E", "Orange"],
+            ]
         },
         V: {
-            bearing: -22.6,
+            bearing: -22.6, 
             strokes: [
                 ["Charles/MGH", "Downtown Crossing", "North Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Orange"],
+            ]
         },
         w: {
-            bearing: -70.0,
+            bearing: -70.0, 
             strokes: [
                 ["Mattapan", "Ashmont", "Savin Hill", "Andrew"],
             ],
             lines: [
-                []
-            ],
+                [null, "Mattapan", "Red", "Red"],
+            ]
         },
         X: {
-            bearing: -15.9,
+            bearing: -15.9, 
             strokes: [
                 ["Charles/MGH", "South Station", "Downtown Crossing", "Tufts Medical Center", "Haymarket"],
             ],
             lines: [
-                []
-            ],
+                [null, "Red", "Red", "Orange", "Orange"],
+            ]
         },
         y: {
-            bearing: -44.8,
+            bearing: -44.8, 
             strokes: [
                 ["Lechmere", "North Station", "Government Center", "North Station", "Community College"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Green-E", "Green-E", "Orange"],
+            ]
         },
         Z: {
-            bearing: 8.5,
+            bearing: 8.5, 
             strokes: [
                 ["Science Park/West End", "Haymarket", "Park Street", "South Station"],
             ],
             lines: [
-                []
-            ],
+                [null, "Green-E", "Green-E", "Red"],
+            ]
         },
     },
 
     paris: {
-        A: { // need to redo
-            bearing: -133.6,
+        A: {
+            bearing: -133.6, //TODO
             strokes: [
                 ["Riquet", "Stalingrad", "Louis Blanc", "Jaurès", "Stalingrad", "Jaurès", "Laumière"],
             ],
             lines: [
-                []
-            ],
+                [null, "7", "7", "7B", "5", "5", "5"],
+            ]
         },
         b: {
-            bearing: 130.9,
+            bearing: 130.9, //TODO
             strokes: [
                 ["Raspail", "Edgar Quinet", "Montparnasse Bienvenue", "Falguière", "Pasteur", "Montparnasse Bienvenue"],
             ],
             lines: [
-                []
-            ],
+                [null, "6", "6", "12", "12", "12"],
+            ]
         },
         C: {
-            bearing: 2.6,
+            bearing: 2.6, 
             strokes: [
                 ["Saint-Lazare", "Miromesnil", "Champs-Élysées - Clemenceau", "Concorde"],
             ],
             lines: [
-                []
-            ],
+                [null, "13", "13", "1"],
+            ]
         },
         d: {
-            bearing: 0,
+            bearing: 0.0, 
             strokes: [
                 ["Lamarck - Caulaincourt", "Abbesses", "Pigalle", "Saint-Georges", "Notre-Dame-de-Lorette", "Trinité - d'Estienne d'Orves", "Saint-Lazare", "Liège", "Place de Clichy", "Blanche", "Pigalle"],
             ],
             lines: [
-                []
-            ],
+                [null, "12", "12", "12", "12", "12", "12", "13", "13", "2", "2"],
+            ]
         },
         e: {
-            bearing: -10.1,
+            bearing: -10.1, 
             strokes: [
                 ["Opéra", "Richelieu - Drouot", "Chaussée d'Antin - La Fayette", "Opéra", "Quatre Septembre"],
             ],
             lines: [
-                []
-            ],
+                [null, "8", "9", "7", "3"],
+            ]
         },
         F: {
-            bearing: -28.6,
+            bearing: -28.6, 
             strokes: [
                 ["Reuilly - Diderot", "Gare de Lyon", "Bercy", "Dugommier", "Bercy", "Cour Saint-Emilion"],
             ],
             lines: [
-                []
-            ],
+                [null, "1", "14", "6", "6", "14"],
+            ]
         },
         g: {
-            bearing: 60.9,
+            bearing: 60.9, 
             strokes: [
                 ["Place des Fêtes", "Pré-Saint-Gervais", "Danube", "Botzaris", "Place des Fêtes", "Jourdain", "Pyrénées", "Belleville", "Colonel Fabien"],
             ],
             lines: [
-                []
-            ],
+                [null, "7B", "7B", "7B", "7B", "11", "11", "11", "2"],
+            ]
         },
         h: {
-            bearing: 32.2,
+            bearing: 32.2, 
             strokes: [
                 ["Crimée", "Riquet", "Stalingrad", "Louis Blanc", "Stalingrad", "Jaurès", "Colonel Fabien"],
             ],
             lines: [
-                []
-            ],
+                [null, "7", "7", "7", "7", "5", "2"],
+            ]
         },
         I: {
-            bearing: 0,
+            bearing: 0.0, 
             strokes: [
                 ["Jules Joffrin", "Marcadet - Poissonniers", "Marx Dormoy", "Marcadet - Poissonniers", "Château Rouge", "Barbès - Rochechouart", "Anvers", "Barbès - Rochechouart", "La Chapelle"],
             ],
             lines: [
-                []
-            ],
+                [null, "12", "12", "12", "4", "4", "2", "2", "2"],
+            ]
         },
         // J
         // K
@@ -348,24 +348,24 @@ export const LETTERS = {
         // M
         // N
         O: {
-            bearing: 9.6,
+            bearing: 9.6, 
             strokes: [
                 ["Jussieu", "Gare d'Austerlitz", "Saint-Marcel", "Campo-Formio", "Place d'Italie", "Les Gobelins", "Censier - Daubenton", "Place Monge", "Jussieu"],
             ],
             lines: [
-                []
-            ],
+                [null, "10", "5", "5", "5", "7", "7", "7", "7"],
+            ]
         },
         // P
         // Q
         R: {
-            bearing: 0,
+            bearing: 0.0, 
             strokes: [
                 ["Montparnasse Bienvenue", "Notre-Dame-des-Champs", "Assemblée Nationale", "Concorde", "Châtelet", "Odéon", "Sèvres - Babylone", "Jussieu"],
             ],
             lines: [
-                []
-            ],
+                [null, "12", "12", "12", "1", "4", "10", "10"],
+            ]
         },
         // S
         // T
@@ -384,21 +384,21 @@ export const LETTERS = {
                 ["四ツ谷", "飯田橋", "九段下", "市ヶ谷", "九段下", "大手町"],
             ],
             lines: [
-                []
-            ],
+                [null, "tokyometro_8", "tokyometro_4", "toei_3", "toei_3", "tokyometro_4"],
+            ]
         },
         // B
         // C
         // D
         // E
         F: {
-            bearing: -9.8,
+            bearing: -9.8, 
             strokes: [
                 ["大手町", "神保町", "春日", "本郷三丁目", "上野御徒町", "春日", "神保町", "小川町"],
             ],
             lines: [
-                []
-            ],
+                [null, "tokyometro_7", "toei_2", "toei_4", "toei_4", "toei_4", "toei_2", "toei_3"],
+            ]
         },
         // G
         // H
@@ -425,8 +425,8 @@ export const LETTERS = {
                 ["市ヶ谷", "九段下", "半蔵門", "永田町", "桜田門"],
             ],
             lines: [
-                []
-            ],
+                [null, "toei_3", "tokyometro_7", "tokyometro_7", "tokyometro_6"],
+            ]
         },
     },
     nyc: {
@@ -441,8 +441,8 @@ export const LETTERS = {
                 ["Bay Ridge-95 St", "36 St #2", "Fort Hamilton Pkwy", "36 St #2", "59 St", "8 Av #2", "Fort Hamilton Pkwy #3"],
             ],
             lines: [
-                []
-            ],
+                [null, "R", "D", "D", "W", "W", "W"],
+            ]
         },
         // G
         // H
