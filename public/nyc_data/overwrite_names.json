@@ -1,0 +1,19 @@
+{
+    "168 St-Washington Hts": {"group": "168 St"},
+    "8 Av": {"group": "14 St"},
+    "181 St": {"max_km": 0.1},
+    "50 St": {"max_km": 0.1},
+    "155 St": {"max_km": 0.1},
+    "170 St": {"max_km": 0.1},
+    "167 St": {"max_km": 0.1},
+    "Fordham Rd": {"max_km": 0.1},
+    "Kingsbridge Rd": {"max_km": 0.1},
+    "96 St": {"max_km": 0.1},
+    "86 St": {"max_km": 0.1},
+    "South Ferry": {"group": "Whitehall St-South Ferry"},
+    "Rector St": {"max_km": 0},
+    "Wall St": {"max_km": 0.1},
+    "Canal St": {"max_km": 0.3},
+    "Chambers St": {"max_km": 0.1},
+    "Brooklyn Bridge-City Hall": {"group": "Chambers St", "max_km": 0.4}
+}

@@ -1,12 +1,13 @@
 {
-  "name": "metro_letters",
+  "name": "metro_type",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "maplibre-gl": "^5.0.0"

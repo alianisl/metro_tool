@@ -113,71 +113,71 @@ const CITIES = {
                 name: 'Fukutoshin Line', abbreviation: 'F'},
         ]
     },
-    nyc: {
-        name: 'NYC',
-        // MTA // operator_onestop_id: 'o-dr5r-nyct'
-        folder: 'nyc_data',
-        center: [-73.97, 40.73],
-        zoom: 10,
-        routes: [
-            { id: 'A', onestop_id: 'r-dr5r-a', color: '', stops: new Set(),
-                name: '', abbreviation: 'A'},
-            { id: 'C', onestop_id: 'r-dr5r-c', color: '', stops: new Set(),
-                name: '', abbreviation: 'C'},
-            { id: 'E', onestop_id: 'r-dr5r-e', color: '', stops: new Set(),
-                name: '', abbreviation: 'E'},
-            { id: 'B', onestop_id: 'r-dr5r-b', color: '', stops: new Set(),
-                name: '', abbreviation: 'B'},
-            { id: 'D', onestop_id: 'r-dr5r-d', color: '', stops: new Set(),
-                name: '', abbreviation: 'D'},
-            { id: 'F', onestop_id: 'r-dr5r-f', color: '', stops: new Set(),
-                name: '', abbreviation: 'F'},
-            { id: 'FX', onestop_id: 'r-dr5r-fx', color: '', stops: new Set(),
-                name: '', abbreviation: 'FX'},
-            { id: 'M', onestop_id: 'r-dr5r-m', color: '', stops: new Set(),
-                name: '', abbreviation: 'M'},
-            { id: 'G', onestop_id: 'r-dr5r-g', color: '', stops: new Set(),
-                name: '', abbreviation: 'G'},
-            { id: 'J', onestop_id: 'r-dr5r-j', color: '', stops: new Set(),
-                name: '', abbreviation: 'J'},
-            { id: 'Z', onestop_id: 'r-dr5r-z', color: '', stops: new Set(),
-                name: '', abbreviation: 'Z'},
-            { id: 'L', onestop_id: 'r-dr5r-l', color: '', stops: new Set(),
-                name: '', abbreviation: 'L'},
-            { id: 'N', onestop_id: 'r-dr5r-n', color: '', stops: new Set(),
-                name: '', abbreviation: 'N'},
-            { id: 'Q', onestop_id: 'r-dr5r-q', color: '', stops: new Set(),
-                name: '', abbreviation: 'Q'},
-            { id: 'R', onestop_id: 'r-dr5r-r', color: '', stops: new Set(),
-                name: '', abbreviation: 'R'},
-            { id: 'W', onestop_id: 'r-dr5r-w', color: '', stops: new Set(),
-                name: '', abbreviation: 'W'},
-            { id: 'GS', onestop_id: 'r-dr5ru7-s', color: '', stops: new Set(),
-                name: '', abbreviation: 'GS'},
-            { id: 'FS', onestop_id: 'r-dr5rm-s', color: '', stops: new Set(),
-                name: '', abbreviation: 'FS'},
-            { id: 'H', onestop_id: 'r-dr5wb-s', color: '', stops: new Set(),
-                name: '', abbreviation: 'H'},
-            { id: '1', onestop_id: 'r-dr72-1', color: '', stops: new Set(),
-                name: '', abbreviation: '1'},
-            { id: '2', onestop_id: 'r-dr5r-2', color: '', stops: new Set(),
-                name: '', abbreviation: '2'},
-            { id: '3', onestop_id: 'r-dr5r-3', color: '', stops: new Set(),
-                name: '', abbreviation: '3'},
-            { id: '4', onestop_id: 'r-dr5r-4', color: '', stops: new Set(),
-                name: '', abbreviation: '4'},
-            { id: '5', onestop_id: 'r-dr5r-5', color: '', stops: new Set(),
-                name: '', abbreviation: '5'},
-            { id: '6', onestop_id: 'r-dr72-6', color: '', stops: new Set(),
-                name: '', abbreviation: '6'},
-            { id: '6X', onestop_id: 'r-dr72-6x', color: '', stops: new Set(),
-                name: '', abbreviation: '6X'},
-            { id: '7', onestop_id: 'r-dr5r-7', color: '', stops: new Set(),
-                name: '', abbreviation: '7'},
-            { id: '7X', onestop_id: 'r-dr5r-7x', color: '', stops: new Set(),
-                name: '', abbreviation: '7X'},
-        ]
-    },
+    // nyc: {
+    //     name: 'NYC',
+    //     // MTA // operator_onestop_id: 'o-dr5r-nyct'
+    //     folder: 'nyc_data',
+    //     center: [-73.97, 40.73],
+    //     zoom: 10,
+    //     routes: [
+    //         { id: 'A', onestop_id: 'r-dr5r-a', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'A'},
+    //         { id: 'C', onestop_id: 'r-dr5r-c', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'C'},
+    //         { id: 'E', onestop_id: 'r-dr5r-e', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'E'},
+    //         { id: 'B', onestop_id: 'r-dr5r-b', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'B'},
+    //         { id: 'D', onestop_id: 'r-dr5r-d', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'D'},
+    //         { id: 'F', onestop_id: 'r-dr5r-f', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'F'},
+    //         { id: 'FX', onestop_id: 'r-dr5r-fx', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'FX'},
+    //         { id: 'M', onestop_id: 'r-dr5r-m', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'M'},
+    //         { id: 'G', onestop_id: 'r-dr5r-g', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'G'},
+    //         { id: 'J', onestop_id: 'r-dr5r-j', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'J'},
+    //         { id: 'Z', onestop_id: 'r-dr5r-z', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'Z'},
+    //         { id: 'L', onestop_id: 'r-dr5r-l', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'L'},
+    //         { id: 'N', onestop_id: 'r-dr5r-n', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'N'},
+    //         { id: 'Q', onestop_id: 'r-dr5r-q', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'Q'},
+    //         { id: 'R', onestop_id: 'r-dr5r-r', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'R'},
+    //         { id: 'W', onestop_id: 'r-dr5r-w', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'W'},
+    //         { id: 'GS', onestop_id: 'r-dr5ru7-s', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'GS'},
+    //         { id: 'FS', onestop_id: 'r-dr5rm-s', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'FS'},
+    //         { id: 'H', onestop_id: 'r-dr5wb-s', color: '', stops: new Set(),
+    //             name: '', abbreviation: 'H'},
+    //         { id: '1', onestop_id: 'r-dr72-1', color: '', stops: new Set(),
+    //             name: '', abbreviation: '1'},
+    //         { id: '2', onestop_id: 'r-dr5r-2', color: '', stops: new Set(),
+    //             name: '', abbreviation: '2'},
+    //         { id: '3', onestop_id: 'r-dr5r-3', color: '', stops: new Set(),
+    //             name: '', abbreviation: '3'},
+    //         { id: '4', onestop_id: 'r-dr5r-4', color: '', stops: new Set(),
+    //             name: '', abbreviation: '4'},
+    //         { id: '5', onestop_id: 'r-dr5r-5', color: '', stops: new Set(),
+    //             name: '', abbreviation: '5'},
+    //         { id: '6', onestop_id: 'r-dr72-6', color: '', stops: new Set(),
+    //             name: '', abbreviation: '6'},
+    //         { id: '6X', onestop_id: 'r-dr72-6x', color: '', stops: new Set(),
+    //             name: '', abbreviation: '6X'},
+    //         { id: '7', onestop_id: 'r-dr5r-7', color: '', stops: new Set(),
+    //             name: '', abbreviation: '7'},
+    //         { id: '7X', onestop_id: 'r-dr5r-7x', color: '', stops: new Set(),
+    //             name: '', abbreviation: '7X'},
+    //     ]
+    // },
 };
 
 const requested_city = new URLSearchParams(window.location.search).get('city');
@@ -208,7 +208,7 @@ attributionButton?.click();
 // for travel info pop-up
 const travel_card = document.createElement('div');
 travel_card.id = 'travel-card';
-travel_card.hidden = true;
+travel_card.hidden = false;
 map.getContainer().appendChild(travel_card);
 
 // ---------------------------------------------------------------------------
@@ -329,7 +329,7 @@ function patternsForTime(patterns) {
 
 // load JSON data
 async function loadRoute(folder, filename) {
-    const response = await fetch(`/${folder}/${filename}`);
+    const response = await fetch(`${import.meta.env.BASE_URL}${folder}/${filename}`);
     if (!response.ok) {
         throw new Error(`Could not load ${filename}`);
     }
@@ -798,25 +798,33 @@ function looseName(name) {
 // (Tokyo: Toei writes 市ヶ谷, Tokyo Metro writes 市ケ谷). Those are treated as one
 // station, so you can transfer there, and either spelling works in letters.js.
 const station_aliases = new Map(); /// loose spelling -> [{ key, coordinates }, ...]
-const SAME_STATION_KM = 0.4; // km threshold for whether it's actually same station
+const SAME_STATION_KM = 0.5; // km threshold for whether it's actually same station // greater = likelier to match
 
 const overwrite_names = new Map();
 async function loadOverwriteNames() {
     try {
         const data = await loadRoute(city.folder, 'overwrite_names.json');
         
-        for (const [original, canonical] of Object.entries(data)) {
-            if (canonical) {
-                overwrite_names.set(looseName(original), canonical);
+        for (const [original, value] of Object.entries(data)) {
+            if (value) {
+                overwrite_names.set(looseName(original), value);
             }
         }
     } catch {
         // no file necessary
     }
 }
+
+// entry as { group?, max_km? }, whether written as string or object
+function overwriteOf(name) {
+    const value = overwrite_names.get(looseName(name));
+    return typeof value === 'string' ? { group: value } : (value ?? {});
+}
+
 function canonicalName(name, coordinates) {
-    const canonical = overwrite_names.get(looseName(name)) ?? name;
-    const loose = looseName(canonical);
+    const rule = overwriteOf(name);
+    const group_name = rule.group ?? name;
+    const loose = looseName(group_name);
 
     if (!station_aliases.has(loose)) {
         station_aliases.set(loose, []);
@@ -826,16 +834,19 @@ function canonicalName(name, coordinates) {
     station_aliases.set(looseName(name), group); // let OG name resolve to canonical group
 
     if (!coordinates) {
-        return group[0]?.key ?? canonical;
+        return group[0]?.key ?? name;
     }
 
-    const near = group.find(g => distanceKm(g.coordinates, coordinates) < SAME_STATION_KM);
+    const limit = rule.max_km ?? (rule.group ? 0.5 : SAME_STATION_KM);
+    const near = group.find(g => distanceKm(g.coordinates, coordinates) < limit);
+    
     if (near) {
         return near.key;
     }
 
     // first one keeps plain name, further get " #2", " #3", etc.
-    const key = group.length === 0 ? canonical : `${canonical} #${group.length + 1}`;
+    const base = group[0]?.key.replace(/ #\d+$/, '') ?? name;
+    const key = group.length === 0 ? name : `${base} #${group.length + 1}`;
     group.push({ key, coordinates });
     return key;
 }
@@ -1335,10 +1346,19 @@ function setTravel(active = false) {
     const strokes = letter?.strokes ?? [];
     const lines = letter?.lines ?? [];
 
-    if (!active || strokes.length === 0) {
-        travel_card.hidden = true;
+    if (strokes.length === 0) {
+        travel_card.textContent =
+            `Orientation: ${map.getBearing().toFixed(1)}°\n` +
+            'Travel Time: —\n' +
+            'Travel Distance: —';
+        travel_card.hidden = false;
         return;
     }
+
+    // if (!active || strokes.length === 0) {
+    //     travel_card.hidden = true;
+    //     return;
+    // }
 
     // calculate total travel time (across all strokes)
     const totalSeconds = strokes.reduce((total, stroke, s) => total + travelDurationCalcSec(stroke, lines[s]), 0);
@@ -1360,7 +1380,7 @@ function setStatus(text, is_error = false) {
     status.textContent = text;
     status.classList.toggle('error', is_error);
 
-    setTravel(false);
+    // setTravel(false);
 }
 
 function updateNetworkColor() {
@@ -2192,6 +2212,7 @@ map.on('load', async () => {
     buildRouteKey();
     markTopRoute();
     setUpRouteClicks();
+    setTravel();
 
     // if build mode was on before switching cities, turn it back on (default to empty letter)
     if (sessionStorage.getItem('buildActive') === 'true') {

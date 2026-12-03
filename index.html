@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Metro Letters</title>
+        <title>Metro Type</title>
     </head>
 
     <body>
@@ -11,15 +11,14 @@
         <div id="map"></div>
 
         <div id="panel">
-            <h1>Metro Letters</h1>
+            <h1>Metro Type</h1>
             <div id="city-buttons"></div>
             <div id="letter-buttons"></div>
+
             <label><input type="checkbox" id="plain-map"> Hide street + place names</label>
             <label><input type="checkbox" id="hide-names"> Hide station names</label>
             <label id="mine-label" hidden><input type="checkbox" id="only-mine"> Hide official metro alphabet</label>
-            <!-- <label>Time of day
-                <select id="time-category"></select>
-            </label> -->
+            
             <div class="row" id="view-actions">
                 <button id="replay">Replay</button>
                 <button id="save-svg">Save SVG</button>
@@ -33,74 +32,38 @@
                 <button id="build-undo">Undo</button>
                 <button id="build-clear">Clear</button>
             </div>
+            
             <div class="row build-row">
                 <button id="build-toggle">Build Letter</button>
                 <button id="rules-toggle" class="active">Alphabet Rules</button>
             </div>
             <div id="rules-panel" class="hint">
                 <ul>
-                    <li>Letterform must be continuous path constrained to the city's metro system routes</li>
-                    <li>All physical travel constraints apply:</li>
-                        <!-- <ul>
-                            <li>Paths must start and end at a station</li>
-                            <li>Path must continue on chosen route line unless a transfer station is reached</li>
-                            <li>...</li>
-                        </ul> -->
-                    <li>Map orientation must be less than |90|° where 0° represents North pointing up</li>
+                    <li>Letterform must be continuous journey as constrained by the {CITY}'s metro lines</li>
+                        <ul>
+                            <li>Rapid transit = heavy rail + light rail</li>
+                        </ul>
+                    <li>Physical travel constraints apply:</li>
+                        <ul>
+                            <li>Enter station to begin letter path</li>
+                            <li>Path must continue on chosen route line unless transfer station is reached</li>
+                            <li>Transfers between route lines are only allowed at mutual stations</li>
+                            <li>Leave station to end letter path</li>
+                        </ul>
+                    <li>Map orientation must be less than |90|°, where 0° represents North pointing up</li>
                     <li>Stroke thickness increases every time path in route is repeated</li>
-                    <br>
-                    <li>Definitions/assumptions</li>
-                        <!-- <ul>
-                            <li>Route Lines = ...</li>
-                            <li>Stations = ...</li>
-                            <li>Route type = Rapid transit + Light Rail</li>
-                            <li>Traveling during a weekday</li>
-                            <li>...</li>
-                        </ul> -->
-                    <br>
-                    <li>Select a letter to watch its subway journey</li>
-                    <li>Click "Build Letter" to make your own</li>
+                        
                 </ul>
             </div>
+
             <div id="build-panel" hidden>
                 <p class="hint">Select a station* to form letter path<br>*yellow circles = reachable stations from current location</p>
                 <label class="build-name">Letter<input id="build-name" value="A" maxlength="5"></label>
-                <!-- <textarea id="build-code" readonly rows="5" placeholder="Your letter's stations show up here"></textarea> -->
                 <ol id="build-stations" aria-placeholder="No current stations in path"></ol>
                 <textarea id="build-code" readonly rows="5" tabindex="-1" aria-hidden="true" placeholder="no stations selected"></textarea>
-                <!-- <div class="row">
-                    <button id="build-undo">Undo</button>
-                    <button id="build-stroke">New stroke</button>
-                    <button id="build-clear">Clear</button>
-                </div>
-                <div class="row">
-                    <button id="build-play">Play</button>
-                    <button id="build-copy">Copy</button>
-                    <button id="build-save">Save</button>
-                </div> -->
             </div>
-            <!-- <p id="travel-info"></p> -->
             <p id="status"></p>
         </div>
-
-        <!-- <div id="toolbar"> -->
-            <!-- default mode -->
-            <!-- <div class="row" id="view-actions">
-                <button id="replay">Replay</button>
-                <button id="record">Record</button>
-                <button id="save-svg">Save SVG</button>
-                <button id="delete-letter">Delete</button>
-            </div> -->
-
-            <!-- build mode -->
-            <!-- <div class="row" id="build-actions" hidden>
-                <button id="build-undo">Undo</button>
-                <button id="build-clear">Clear</button>
-                <button id="build-play">Play</button>
-                <button id="build-copy">Copy</button>
-                <button id="build-save">Save</button>
-            </div> -->
-        <!-- </div> -->
 
         <div id="route-key">
             <div id="city-lines"></div>

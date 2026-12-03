@@ -173,7 +173,7 @@ body {
     list-style: none;
     margin: 0 0 8px;
     padding: 0;
-    max-height: 110px;
+    max-height: 125px;
     overflow-y: auto;
     background: rgba(255, 255, 255, 0.95);
     scrollbar-width: thin;
@@ -236,7 +236,7 @@ body {
 
 #route-key {
     position: fixed;
-    bottom: 12px;
+    bottom: 108px;
     right: 12px;
     width: fit-content;
     z-index: 1000;
@@ -331,10 +331,10 @@ body {
 
 #travel-card {
     position: absolute;
-    left: 12px;
+    right: 12px;
     bottom: 12px;
     z-index: 2;
-    width: 260px;
+    width: fit-content;
     padding: 12px 14px;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.94);
@@ -344,10 +344,11 @@ body {
     line-height: 1.5;
     white-space: pre-line;
     pointer-events: none;
+    text-align: right;
 }
-#travel-card[hidden] { 
+/* #travel-card[hidden] { 
     display: none; 
-}
+} */
 
 /* #toolbar {
     position: absolute;
