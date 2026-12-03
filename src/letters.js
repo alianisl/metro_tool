@@ -261,24 +261,8 @@ export const LETTERS = {
     },
 
     paris: {
-        A: {
-            bearing: -133.6, //TODO
-            strokes: [
-                ["Riquet", "Stalingrad", "Louis Blanc", "Jaurès", "Stalingrad", "Jaurès", "Laumière"],
-            ],
-            lines: [
-                [null, "7", "7", "7B", "5", "5", "5"],
-            ]
-        },
-        b: {
-            bearing: 130.9, //TODO
-            strokes: [
-                ["Raspail", "Edgar Quinet", "Montparnasse Bienvenue", "Falguière", "Pasteur", "Montparnasse Bienvenue"],
-            ],
-            lines: [
-                [null, "6", "6", "12", "12", "12"],
-            ]
-        },
+        // A
+        // B
         C: {
             bearing: 2.6, 
             strokes: [
@@ -379,18 +363,50 @@ export const LETTERS = {
 
     tokyo: {
         A: {
-            bearing: 0.0, 
+            bearing: 3.1, 
             strokes: [
-                ["四ツ谷", "飯田橋", "九段下", "市ヶ谷", "九段下", "大手町"],
+                ["四ツ谷", "飯田橋", "春日", "神保町", "市ヶ谷", "神保町", "大手町"],
             ],
             lines: [
-                [null, "tokyometro_8", "tokyometro_4", "toei_3", "toei_3", "tokyometro_4"],
+                [null, "tokyometro_8", "tokyometro_8", "toei_2", "toei_3", "toei_3", "tokyometro_7"],
             ]
         },
-        // B
-        // C
-        // D
-        // E
+        B: {
+            bearing: 0.0, 
+            strokes: [
+                ["新宿三丁目", "明治神宮前〈原宿〉", "表参道", "溜池山王", "四ツ谷", "新宿三丁目", "東新宿", "飯田橋", "四ツ谷"],
+            ],
+            lines: [
+                [null, "tokyometro_9", "tokyometro_5", "tokyometro_5", "tokyometro_2", "tokyometro_2", "tokyometro_9", "toei_4", "tokyometro_8"],
+            ]
+        },
+        C: {
+            bearing: 19.9, 
+            strokes: [
+                ["竹橋", "九段下", "市ヶ谷", "麴町", "永田町", "桜田門"],
+            ],
+            lines: [
+                [null, "tokyometro_4", "toei_3", "tokyometro_6", "tokyometro_6", "tokyometro_6"],
+            ]
+        },
+        D: {
+            bearing: 82.1, 
+            strokes: [
+                ["青山一丁目", "赤坂見附", "日比谷", "宝町", "新橋", "大門", "麻布十番", "青山一丁目"],
+            ],
+            lines: [
+                [null, "tokyometro_7", "tokyometro_6", "tokyometro_6", "tokyometro_1", "toei_4", "toei_4", "toei_4"],
+            ]
+        },
+        E: {
+            bearing: 0.0, 
+            strokes: [
+                ["上野御徒町", "本郷三丁目", "春日", "神保町", "小川町", "神保町", "大手町", "三越前", "人形町"],
+            ],
+            lines: [
+                [null, "toei_4", "tokyometro_2", "toei_2", "toei_3", "toei_3", "tokyometro_7", "tokyometro_7", "tokyometro_7"],
+            ]
+        },
         F: {
             bearing: -9.8, 
             strokes: [
@@ -400,25 +416,177 @@ export const LETTERS = {
                 [null, "tokyometro_7", "toei_2", "toei_4", "toei_4", "toei_4", "toei_2", "toei_3"],
             ]
         },
-        // G
-        // H
-        // I
-        // J
-        // K
-        // L
-        // M
-        // N
-        // O
-        // P
-        // Q
-        // R
-        // S
-        // T
-        // U
-        // V
-        // W
-        // X
-        // Y
+        G: {
+            bearing: 13.4, 
+            strokes: [
+                ["人形町", "清澄白河", "勝どき", "築地市場", "日比谷", "大手町", "小川町", "本郷三丁目", "上野御徒町", "浅草", "本所吾妻橋"],
+            ],
+            lines: [
+                [null, "tokyometro_7", "toei_4", "toei_4", "tokyometro_3", "tokyometro_5", "tokyometro_5", "tokyometro_2", "toei_4", "tokyometro_1", "toei_1"],
+            ]
+        },
+        H: {
+            bearing: -40.3, 
+            strokes: [
+                ["日比谷", "築地市場", "勝どき", "築地市場", "茅場町", "門前仲町", "茅場町", "大手町"],
+            ],
+            lines: [
+                [null, "tokyometro_3", "toei_4", "toei_4", "tokyometro_3", "tokyometro_4", "tokyometro_4", "tokyometro_4"],
+            ]
+        },
+        I: {
+            bearing: 32.1, 
+            strokes: [
+                ["江戸川橋", "飯田橋", "九段下", "飯田橋", "四ツ谷", "四谷三丁目", "四ツ谷", "永田町"],
+            ],
+            lines: [
+                [null, "tokyometro_6", "tokyometro_4", "tokyometro_4", "tokyometro_8", "tokyometro_2", "tokyometro_2", "tokyometro_8"],
+            ]
+        },
+        J: {
+            bearing: -39.5, 
+            strokes: [
+                ["市ヶ谷", "飯田橋", "春日", "飯田橋", "大手町", "日比谷", "桜田門"],
+            ],
+            lines: [
+                [null, "tokyometro_6", "tokyometro_8", "tokyometro_8", "tokyometro_4", "tokyometro_5", "tokyometro_6"],
+            ]
+        },
+        K: {
+            bearing: -39.5, 
+            strokes: [
+                ["虎ノ門", "赤坂見附", "四ツ谷", "赤坂見附", "市ヶ谷", "赤坂見附", "桜田門"],
+            ],
+            lines: [
+                [null, "tokyometro_1", "tokyometro_2", "tokyometro_2", "tokyometro_6", "tokyometro_6", "tokyometro_6"],
+            ]
+        },
+        L: {
+            bearing: -40.6, 
+            strokes: [
+                ["日比谷", "築地市場", "勝どき", "月島"],
+            ],
+            lines: [
+                [null, "tokyometro_3", "toei_4", "toei_4"],
+            ]
+        },
+        M: {
+            bearing: 19.4, 
+            strokes: [
+                ["四ツ谷", "飯田橋", "九段下", "小川町", "日比谷"],
+            ],
+            lines: [
+                [null, "tokyometro_8", "tokyometro_4", "toei_3", "tokyometro_5"],
+            ]
+        },
+        N: {
+            bearing: 7.3, 
+            strokes: [
+                ["四ツ谷", "飯田橋", "大手町", "小川町", "湯島"],
+            ],
+            lines: [
+                [null, "tokyometro_8", "tokyometro_4", "tokyometro_2", "tokyometro_5"],
+            ]
+        },
+        O: {
+            bearing: -40.6, 
+            strokes: [
+                ["築地市場", "新橋", "虎ノ門", "赤坂見附", "九段下", "東日本橋", "人形町", "築地市場"],
+            ],
+            lines: [
+                [null, "toei_4", "tokyometro_1", "tokyometro_1", "tokyometro_7", "toei_3", "toei_1", "tokyometro_3"],
+            ]
+        },
+        P: {
+            bearing: 21.3, 
+            strokes: [
+                ["茅場町", "人形町", "東日本橋", "蔵前", "森下", "東日本橋"],
+            ],
+            lines: [
+                [null, "tokyometro_3", "toei_1", "toei_1", "toei_4", "toei_3"],
+            ]
+        },
+        Q: {
+            bearing: -22.6, 
+            strokes: [
+                ["日本橋", "大手町", "竹橋", "大手町", "小川町", "本郷三丁目", "春日", "飯田橋", "市ヶ谷", "麴町", "赤坂見附", "溜池山王", "霞ケ関", "日比谷", "大手町"],
+            ],
+            lines: [
+                [null, "tokyometro_4", "tokyometro_4", "tokyometro_4", "tokyometro_5", "tokyometro_2", "tokyometro_2", "tokyometro_8", "tokyometro_8", "tokyometro_6", "tokyometro_6", "tokyometro_8", "tokyometro_5", "tokyometro_5", "tokyometro_5"],
+            ]
+        },
+        R: {
+            bearing: 90.8, 
+            strokes: [
+                ["東高円寺", "中野坂上", "都庁前", "西新宿五丁目", "中野坂上", "中野新橋", "中野富士見町", "方南町"],
+            ],
+            lines: [
+                [null, "tokyometro_2", "tokyometro_2", "toei_4", "toei_4", "tokyometro_2", "tokyometro_2", "tokyometro_2"],
+            ]
+        },
+        S: {
+            bearing: 34.6, 
+            strokes: [
+                ["日本橋", "大手町", "日比谷", "銀座", "新橋", "虎ノ門"],
+            ],
+            lines: [
+                [null, "tokyometro_4", "tokyometro_5", "tokyometro_3", "tokyometro_1", "tokyometro_1"],
+            ]
+        },
+        T: {
+            bearing: 0.0, 
+            strokes: [
+                ["銀座", "小川町", "神保町", "小川町", "岩本町", "小川町"],
+            ],
+            lines: [
+                [null, "tokyometro_2", "toei_3", "toei_3", "toei_3", "toei_3"],
+            ]
+        },
+        U: {
+            bearing: -89.6, 
+            strokes: [
+                ["大手町", "清澄白河", "住吉", "押上", "浅草", "稲荷町", "上野御徒町", "本郷三丁目"],
+            ],
+            lines: [
+                [null, "tokyometro_7", "tokyometro_7", "tokyometro_7", "toei_1", "tokyometro_1", "tokyometro_1", "toei_4"],
+            ]
+        },
+        V: {
+            bearing: 12.2, 
+            strokes: [
+                ["神保町", "大手町", "銀座", "京橋", "日本橋", "人形町"],
+            ],
+            lines: [
+                [null, "tokyometro_7", "tokyometro_2", "tokyometro_1", "tokyometro_1", "toei_1"],
+            ]
+        },
+        W: {
+            bearing: -22.5, 
+            strokes: [
+                ["国立競技場", "麻布十番", "溜池山王", "新橋", "銀座", "小川町"],
+            ],
+            lines: [
+                [null, "toei_4", "tokyometro_8", "tokyometro_1", "tokyometro_1", "tokyometro_2"],
+            ]
+        },
+        X: {
+            bearing: -40.6, 
+            strokes: [
+                ["中野坂上", "四ツ谷", "新宿三丁目", "西早稲田", "明治神宮前〈原宿〉"],
+            ],
+            lines: [
+                [null, "tokyometro_2", "tokyometro_2", "tokyometro_9", "tokyometro_9"],
+            ]
+        },
+        Y: {
+            bearing: -40.6, 
+            strokes: [
+                ["赤坂見附", "日比谷", "築地市場", "勝どき", "築地市場", "日比谷", "小川町"],
+            ],
+            lines: [
+                [null, "tokyometro_6", "tokyometro_3", "toei_4", "toei_4", "tokyometro_3", "tokyometro_5"],
+            ]
+        },
         Z: {
             bearing: -11.5, 
             strokes: [

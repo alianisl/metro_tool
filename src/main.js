@@ -1346,7 +1346,7 @@ function setTravel(active = false) {
     const strokes = letter?.strokes ?? [];
     const lines = letter?.lines ?? [];
 
-    if (strokes.length === 0) {
+    if (((!build.active) && (current_letter === null)) || (strokes.length === 0)) {
         travel_card.textContent =
             `Orientation: ${map.getBearing().toFixed(1)}°\n` +
             'Travel Time: —\n' +
@@ -1400,6 +1400,7 @@ async function showLetter(key) {
         clearLetter();
         updateNetworkColor();
         setStatus('');
+        setTravel();
         return;
     }
 
@@ -2195,10 +2196,11 @@ function updateBuildCode() {
 }
 
 map.on('rotate', () => {
-    if (build.active && buildStrokesToDraw().length > 0) {
+    if (build.active && (buildStrokesToDraw().length > 0)) {
         updateBuildCode();
-        setTravel(true);
     }
+
+    setTravel();
 });
 
 
