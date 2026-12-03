@@ -2,7 +2,7 @@ import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { LETTERS } from './letters.js';
-import { recordCanvas, downloadLetterSVG } from './export.js';
+import { recordGIF, downloadLetterSVG, downloadCitySVG } from './export.js';
 import { patternTravelTimes, formatTravelTime } from './travel_time_helper.js';
 
 // ---------------------------------------------------------------------------
@@ -18,9 +18,9 @@ const CITIES = {
         center: [-71.08, 42.35],
         zoom: 10,
         routes: [
-            { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set(), 
+            { id: 'Red', onestop_id: 'r-drt2-redline', color: '', stops: new Set(),
                 name: '', abbreviation: 'RL'},
-            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set(), 
+            { id: 'Mattapan', onestop_id: 'r-drt2q-mattapanline', color: '', stops: new Set(),
                 name: '', abbreviation: 'M'},
             { id: 'Orange', onestop_id: 'r-drt2-orangeline', color: '', stops: new Set(),
                 name: '', abbreviation: 'OL'},
@@ -308,9 +308,9 @@ function patternsForTime(patterns) {
             const tt = patt.timetable;
 
             // no timetable data, no match
-            if (!tt) { 
+            if (!tt) {
                 return null;
-            } 
+            }
 
             const keep = [];
             for (let t = 0; t < tripCount(tt); t++) {
@@ -625,7 +625,7 @@ async function initializeMap() {
         );
 
         route.color = found_route ? found_route.route_color : 'FFFFFF';
-        
+
         if (route.name === '') {
             route.name = found_route ? found_route.route_long_name : '';
         }
@@ -705,7 +705,7 @@ async function initializeMap() {
             }
 
             // // Start // // Find travel duration between current stop and next stop
-            // assumes timetable index for arrival and departure corresponds with index for stops 
+            // assumes timetable index for arrival and departure corresponds with index for stops
 
             for (let i = 0; i < patt.stops.length - 1; i++) {
                 const name = patt.stops[i].key;
@@ -804,7 +804,7 @@ const overwrite_names = new Map();
 async function loadOverwriteNames() {
     try {
         const data = await loadRoute(city.folder, 'overwrite_names.json');
-        
+
         for (const [original, value] of Object.entries(data)) {
             if (value) {
                 overwrite_names.set(looseName(original), value);
@@ -839,7 +839,7 @@ function canonicalName(name, coordinates) {
 
     const limit = rule.max_km ?? (rule.group ? 0.5 : SAME_STATION_KM);
     const near = group.find(g => distanceKm(g.coordinates, coordinates) < limit);
-    
+
     if (near) {
         return near.key;
     }
@@ -982,7 +982,7 @@ function setKeyColor(route_id, color) {
     }
 }
 
-// for route circle key 
+// for route circle key
 function markKeyActive(route_id) {
     key_active.add(route_id);
     setKeyColor(route_id, `#${lineColor(route_id)}`);
@@ -1152,10 +1152,10 @@ function drawLetter(letter, options = {}) {
         });
     });
 
-    if (fit) map.fitBounds(letterBounds(strokes), { 
-        padding: FIT_PADDING, 
+    if (fit) map.fitBounds(letterBounds(strokes), {
+        padding: FIT_PADDING,
         bearing: bearing ?? map.getBearing(),
-        duration: 600 
+        duration: 600
     });
 
     return strokes;
@@ -1346,7 +1346,7 @@ function setTravel(active = false) {
     const strokes = letter?.strokes ?? [];
     const lines = letter?.lines ?? [];
 
-    if (((!build.active) && (current_letter === null)) || (strokes.length === 0)) {
+    if (strokes.length === 0) {
         travel_card.textContent =
             `Orientation: ${map.getBearing().toFixed(1)}°\n` +
             'Travel Time: —\n' +
@@ -1400,7 +1400,6 @@ async function showLetter(key) {
         clearLetter();
         updateNetworkColor();
         setStatus('');
-        setTravel();
         return;
     }
 
@@ -1410,7 +1409,7 @@ async function showLetter(key) {
         const finished = await animateLetter(letters[key], { name: key, bearing: letters[key].bearing ?? 0 });
         if (finished) {
             setStatus(``);
-            
+
             setTravel(true);
         }
     } catch (err) {
@@ -1451,7 +1450,7 @@ function sortLetterButtons() {
 
     const sorted = [...letter_buttons.values()].sort((a, b) => {
         const by_name = a.textContent.localeCompare(b.textContent, undefined, { numeric: true, sensitivity: 'base' });
-        
+
         if (by_name !== 0) {
             return by_name;
         }
@@ -1522,6 +1521,38 @@ function persistSaved() {
 /// End /// Save letter logic
 
 
+// Every drawn line as its pieces of track (each piece once, not once per direction),
+// in the same stacking order as the map (last = on top). Used by "Save city SVG".
+function networkLines() {
+    const pieces = new Map(); // line id -> [coordinates, ...]
+    const seen = new Set();
+    for (const [from, to_neighbors] of route_segments) {
+        for (const [to, entries] of to_neighbors) {
+            for (const ent of entries) {
+                const key = [from, to].sort().join(' | ') + ' | ' + ent.line_id;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                if (!pieces.has(ent.line_id)) pieces.set(ent.line_id, []);
+                pieces.get(ent.line_id).push(ent.coordinates);
+            }
+        }
+    }
+    return route_order
+        .filter(id => pieces.has(id))
+        .map(id => {
+            const route = routes.find(r => r.id === id);
+            return { id, name: route.name, color: route.color, pieces: pieces.get(id) };
+        });
+}
+
+// the stations on those lines, with how many lines stop there (2+ = bigger dot, like the map)
+function networkStations(lines) {
+    const line_ids = new Set(lines.map(line => line.id));
+    return [...stations.values()]
+        .filter(s => [...s.lines].some(id => line_ids.has(id)))
+        .map(s => ({ name: displayName(s.name), coordinates: s.coordinates, line_count: s.lines.size }));
+}
+
 function buildPanel() {
     // city switcher: reloads the page with ?city=...
     const city_container = document.getElementById('city-buttons');
@@ -1561,16 +1592,25 @@ function buildPanel() {
         const key = current_letter;
         setStatus(`Recording ${labelOf(key)}... keep this tab visible`);
         try {
-            // frame the letter before recording starts, so the video opens on it
+            // frame the letter before recording starts, so the GIF opens on it
             clearLetter();
             map.fitBounds(letterBounds(buildLetter(letters[key])), { padding: FIT_PADDING, bearing: letters[key].bearing ?? 0, duration: 0 });
             await Promise.race([new Promise(resolve => map.once('idle', resolve)), sleep(3000)]);
 
-            const filename = await recordCanvas(
+            const filename = await recordGIF(
                 map.getCanvas(),
                 () => animateLetter(letters[key], { name: key, fit: false }),
                 `letter_${labelOf(key)}`,
-                { repaint: () => map.triggerRepaint() }
+                {
+                    repaint: () => map.triggerRepaint(),
+                    // the map draws the last bit of the letter a few frames after the animation ends:
+                    // wait for it to finish (at most 2 s), so the GIF ends on the whole letter
+                    settle: async () => {
+                        map.triggerRepaint();
+                        await Promise.race([new Promise(resolve => map.once('idle', resolve)), sleep(2000)]);
+                        await sleep(100);
+                    },
+                }
             );
             setStatus(`Saved ${filename}`);
         } catch (err) {
@@ -1579,10 +1619,31 @@ function buildPanel() {
         }
     });
 
+    // the letter like on the map: turned to its bearing, white dots with a thin black outline
+    // (bigger where lines meet), station names in Helvetica Light, no background
     document.getElementById('save-svg').addEventListener('click', () => {
         if (current_letter === null) return setStatus('Pick a letter first.', true);
-        downloadLetterSVG(buildLetter(letters[current_letter]), `letter_${labelOf(current_letter)}.svg`);
-        setStatus(`Saved letter_${labelOf(current_letter)}.svg`);
+        const filename = `letter_${labelOf(current_letter)}.svg`;
+        try {
+            downloadLetterSVG(buildLetter(letters[current_letter]), filename, {
+                bearing: letters[current_letter].bearing ?? 0,
+                stations,
+                label: displayName,
+            });
+            setStatus(`Saved ${filename}`);
+        } catch (err) {
+            console.error(err);
+            setStatus(err.message, true);
+        }
+    });
+
+    // the whole network (every line + station dot), e.g. for the brochure cover, turned like the map
+    document.getElementById('save-city-svg').addEventListener('click', () => {
+        const lines = networkLines();
+        if (lines.length === 0) return setStatus('The map is still loading.', true);
+        const filename = `${city_key}_network.svg`;
+        downloadCitySVG(lines, networkStations(lines), filename, { bearing: map.getBearing() });
+        setStatus(`Saved ${filename}`);
     });
 
     document.getElementById('delete-letter').addEventListener('click', () => {
@@ -1898,7 +1959,7 @@ function renderBuildList() {
         empty.textContent = 'No current stations in letter path';
         empty.className = 'placeholder';
         list.appendChild(empty);
-        
+
         return;
     }
 
@@ -1975,7 +2036,7 @@ function onBuildClick(name) {
             return setStatus(err.message, true);
         }
     }
-    
+
     stroke.push(name);
     build.lines[0].push(line);
     refreshBuild();
@@ -2196,11 +2257,10 @@ function updateBuildCode() {
 }
 
 map.on('rotate', () => {
-    if (build.active && (buildStrokesToDraw().length > 0)) {
+    if (build.active && buildStrokesToDraw().length > 0) {
         updateBuildCode();
+        setTravel(true);
     }
-
-    setTravel();
 });
 
 
