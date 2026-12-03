@@ -14,8 +14,12 @@
             <h1>Metro Letters</h1>
             <div id="city-buttons"></div>
             <div id="letter-buttons"></div>
-            <label><input type="checkbox" id="plain-map"> Hide street and place names</label>
-            <label id="mine-label" hidden><input type="checkbox" id="only-mine"> Only show my letters</label>
+            <label><input type="checkbox" id="plain-map"> Hide street + place names</label>
+            <label><input type="checkbox" id="hide-names"> Hide station names</label>
+            <label id="mine-label" hidden><input type="checkbox" id="only-mine"> Hide official metro alphabet</label>
+            <!-- <label>Time of day
+                <select id="time-category"></select>
+            </label> -->
             <div class="row" id="view-actions">
                 <button id="replay">Replay</button>
                 <button id="save-svg">Save SVG</button>
@@ -35,11 +39,22 @@
             </div>
             <div id="rules-panel" class="hint">
                 <ul>
-                    <li>Letterform must be continuous path constrained to the city's metro system</li>
-                    <li>All physical travel constraints apply</li>
+                    <li>Letterform must be continuous path constrained to the city's metro system routes</li>
+                    <li>All physical travel constraints apply:</li>
                         <!-- <ul>
-                            <li>Stroke must start and end at a station</li>
-                            <li>Continuous path unless a station</li>
+                            <li>Paths must start and end at a station</li>
+                            <li>Path must continue on chosen route line unless a transfer station is reached</li>
+                            <li>...</li>
+                        </ul> -->
+                    <li>Map orientation must be less than |90|° where 0° represents North pointing up</li>
+                    <li>Stroke thickness increases every time path in route is repeated</li>
+                    <br>
+                    <li>Definitions/assumptions</li>
+                        <!-- <ul>
+                            <li>Route Lines = ...</li>
+                            <li>Stations = ...</li>
+                            <li>Route type = Rapid transit + Light Rail</li>
+                            <li>Traveling during a weekday</li>
                             <li>...</li>
                         </ul> -->
                     <br>
@@ -49,9 +64,9 @@
             </div>
             <div id="build-panel" hidden>
                 <p class="hint">Select a station* to form letter path<br>*yellow circles = reachable stations from current location</p>
-                <label class="build-name">Letter<input id="build-name" value="A" maxlength="3"></label>
+                <label class="build-name">Letter<input id="build-name" value="A" maxlength="5"></label>
                 <!-- <textarea id="build-code" readonly rows="5" placeholder="Your letter's stations show up here"></textarea> -->
-                <ol id="build-stations"></ol>
+                <ol id="build-stations" aria-placeholder="No current stations in path"></ol>
                 <textarea id="build-code" readonly rows="5" tabindex="-1" aria-hidden="true" placeholder="no stations selected"></textarea>
                 <!-- <div class="row">
                     <button id="build-undo">Undo</button>
@@ -64,7 +79,7 @@
                     <button id="build-save">Save</button>
                 </div> -->
             </div>
-            <p id="travel-info"></p>
+            <!-- <p id="travel-info"></p> -->
             <p id="status"></p>
         </div>
 

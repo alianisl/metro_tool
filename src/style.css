@@ -136,7 +136,7 @@ body {
 }
 
 #build-name {
-    width: 48px;
+    /* width: fit-content; */
     padding: 3px 6px;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -173,14 +173,20 @@ body {
     list-style: none;
     margin: 0 0 8px;
     padding: 0;
-    max-height: 150px;
+    max-height: 110px;
     overflow-y: auto;
     background: rgba(255, 255, 255, 0.95);
     scrollbar-width: thin;
     scrollbar-color: #bbb #eee;
+
+    direction: rtl; /* move left */
+    scrollbar-gutter: stable; /* reserve scrollbar space */
+    scrollbar-width: thin;
+    padding-left: 4px; 
 }
 
 #build-stations li {
+    direction: ltr;
     padding: 2px 0;
     font-size: 13px;
     /* thin outline for readabiliy */
@@ -190,6 +196,12 @@ body {
 #build-stations li.latest {
     font-size: 15px;
     font-weight: 700;
+}
+
+#build-stations li.placeholder {
+    color: #888;
+    font-style: italic;
+    text-shadow: none;
 }
 
 #rules-panel {
@@ -308,9 +320,33 @@ body {
     cursor: default;
 }
 
+/* .route-key-color.top {
+    box-shadow: 0 0 0 2px #fff;
+} */
+
 .route-key-subtext {
     font-size: 0.60em;
     line-height: 1;
+}
+
+#travel-card {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2;
+    width: 260px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+    color: #222;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-line;
+    pointer-events: none;
+}
+#travel-card[hidden] { 
+    display: none; 
 }
 
 /* #toolbar {
