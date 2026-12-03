@@ -64,6 +64,7 @@ body {
     padding: 4px 8px;
     cursor: pointer;
     font: inherit;
+    color: #222;
 }
 
 /* after #panel button so these win */
@@ -72,6 +73,7 @@ body {
     height: 34px;
     font-size: 16px;
     font-weight: 600;
+    color: #222;
 }
 
 #panel button:hover {
@@ -269,6 +271,7 @@ body {
     cursor: pointer;
     font: inherit;
     text-align: center;
+    color: #222;
 }
 
 #route-key button:hover {
