@@ -9,12 +9,45 @@ export function timeToSeconds(time) {
     return (hours*3600) + (minutes*60) + seconds;
 }
 
+// average scheduled travel time between two consecutive stops
+export function averageTravelTime(timetable, from_ix, to_ix) {
+    const departures = timetable.departure_times.values[from_ix];
+    const arrivals = timetable.arrival_times.values[to_ix];
+    const durations = [];
+
+    if (!departures || !arrivals) {
+        return null;
+    }
+
+    const trip_count = Math.min(departures.length, arrivals.length);
+
+    for (let i = 0; i < trip_count; i++) {
+        const departure = timeToSeconds(departures[i]);
+        const arrival = timeToSeconds(arrivals[i]);
+
+        if (departure === null || arrival === null) {
+            continue;
+        }
+
+        let duration = arrival - departure;
+
+        if (duration < 0) {
+            duration += 24 * 3600;
+        }
+
+        if (duration > 0) {
+            durations.push(duration);
+        }
+    }
+
+    return durations.reduce((sum, duration) => sum + duration, 0) / durations.length;
+}
+
 // scheduled time from station to station averaged over trips
 // (departure here - arrival here) + (arrival at next - departure here)
 // = arrival at next - arrival here
 export function patternTravelTimes(timetable) {
     const arr_rows = timetable.arrival_times?.values ?? [];
-
     const arr = arr_rows.map(row => row?.map(timeToSeconds));
 
     const result = [];
