@@ -12,8 +12,8 @@ body {
 /* letter picker */
 #panel {
     position: absolute;
-    top: 12px;
-    left: 12px;
+    top: 10px;
+    left: 10px;
     width: 270px;
     padding: 12px 14px;
     background: rgba(255, 255, 255, 0.94);
@@ -242,8 +242,8 @@ body {
 
 #route-key {
     position: fixed;
-    bottom: 108px;
-    right: 12px;
+    bottom: 106px;
+    right: 10px;
     width: fit-content;
     z-index: 1000;
     padding-bottom: 0;
@@ -338,8 +338,8 @@ body {
 
 #travel-card {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
     z-index: 2;
     width: fit-content;
     padding: 12px 14px;
