@@ -107,7 +107,7 @@ export function requestGen(city) {
     if (!(city in possibleCities)) {
         console.log(`No current info on ${city} routes`);
     } else {
-        console.log(`$env:KEY = "iwa_live_tlv2api_e2f6ec1a4133509c799a0f8db3276024c97b260457e988bc3SaWwe"`);
+        console.log(`$env:KEY = ""`);
         
         for (const route of possibleCities[city]) { 
             const route_id = route.id.toLowerCase();
