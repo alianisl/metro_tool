@@ -735,12 +735,12 @@ export const LETTERS = {
     },
     nyc: {
         A: {
-            bearing: -42.2, 
+            bearing: -44.7, 
             strokes: [
-                ["Botanic Garden", "Prospect Park", "Church Av", "Prospect Park", "7 Av #2", "Atlantic Av-Barclays Ctr", "Botanic Garden", "Crown Hts-Utica Av"],
+                ["Crown Hts-Utica Av", "Atlantic Av-Barclays Ctr", "Church Av", "Prospect Park", "Botanic Garden"],
             ],
             lines: [
-                [null, "FS", "Q", "Q", "Q", "Q", "5", "5"],
+                [null, "5", "Q", "Q", "FS"],
             ]
         },
         // B
