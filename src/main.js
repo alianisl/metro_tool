@@ -405,7 +405,7 @@ function drawStations(stations) {
         minzoom: 12,
         layout: {
             'text-field': ['get', 'label'],
-            'text-font': ['Helvetica Regular'],
+            'text-font': ['Open Sans Regular'],
             'text-size': 12,
             'text-offset': [0, 1.2],
             'text-anchor': 'top'
